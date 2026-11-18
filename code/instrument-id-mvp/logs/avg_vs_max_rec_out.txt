@@ -1,0 +1,11 @@
+﻿Abl_AvgPool_ep100_rec_seed0                    thr 0.50: macro=0.5104 micro=0.6038
+Abl_Full_ep100_rec_seed0                       thr 0.50: macro=0.5291 micro=0.6193
+Abl_AvgPool_ep100_rec_seed1                    thr 0.50: macro=0.5318 micro=0.6197
+Abl_Full_ep100_rec_seed1                       thr 0.50: macro=0.5240 micro=0.6153
+Abl_AvgPool_ep100_rec_seed2                    thr 0.50: macro=0.5172 micro=0.6119
+Abl_Full_ep100_rec_seed2                       thr 0.50: macro=0.5132 micro=0.6060
+Abl_AvgPool_ep100_rec_seed3                    thr 0.50: macro=0.5139 micro=0.6111
+Abl_Full_ep100_rec_seed3                       thr 0.50: macro=0.5223 micro=0.6130
+Abl_AvgPool_ep100_rec_seed4                    thr 0.50: macro=0.5210 micro=0.6102
+Abl_Full_ep100_rec_seed4                       thr 0.50: macro=0.5169 micro=0.6101
+ENSEMBLE(Abl_AvgPool_ep100_rec_seed0 + Abl_Full_ep100_rec_seed0 + Abl_AvgPool_ep100_rec_seed1 + Abl_Full_ep100_rec_seed1 + Abl_AvgPool_ep100_rec_seed2 + Abl_Full_ep100_rec_seed2 + Abl_AvgPool_ep100_rec_seed3 + Abl_Full_ep100_rec_seed3 + Abl_AvgPool_ep100_rec_seed4 + Abl_Full_ep100_rec_seed4)  thr 0.50: macro=0.5302 micro=0.6217

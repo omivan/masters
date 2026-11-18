@@ -1,0 +1,20 @@
+﻿han: train 5699  val 1006  (all 6705 IRMAS training clips, 15 % random val)
+  ep   1  train 0.2959  val 0.2693  acc 0.299
+  ep   2  train 0.2486  val 0.2203  acc 0.462
+  ep   3  train 0.2086  val 0.1816  acc 0.584
+  ep   4  train 0.1807  val 0.1698  acc 0.612
+  ep   5  train 0.1611  val 0.1490  acc 0.679
+  ep   6  train 0.1474  val 0.1497  acc 0.658
+  ep   7  train 0.1371  val 0.1356  acc 0.704
+  ep   8  train 0.1256  val 0.1446  acc 0.683
+  ep   9  train 0.1187  val 0.1276  acc 0.720
+  ep  10  train 0.1101  val 0.1355  acc 0.725
+  ep  11  train 0.1038  val 0.1327  acc 0.725
+  ep  12  train 0.0960  val 0.1455  acc 0.710
+
+HanPaper_6705_seed0: 1,446,123 params, 12 epochs, 1.4 min
+Test (2874 recordings), paper protocol θ = 0.5:
+  HanPaper_6705_seed0  θ=0.30  micro P 0.534 R 0.634 F1 0.580 | macro P 0.461 R 0.590 F1 0.475
+  HanPaper_6705_seed0  θ=0.40  micro P 0.591 R 0.597 F1 0.594 | macro P 0.506 R 0.551 F1 0.488
+  HanPaper_6705_seed0  θ=0.50  micro P 0.632 R 0.564 F1 0.596 | macro P 0.540 R 0.511 F1 0.489
+  HanPaper_6705_seed0  θ=0.55  micro P 0.652 R 0.549 F1 0.596 | macro P 0.559 R 0.494 F1 0.489

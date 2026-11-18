@@ -1,0 +1,38 @@
+﻿Device: cuda
+Split: all  Train: 6705  Val: 6705
+Running 1 config(s): ['Abl_Full']
+
+=== Abl_Full (1 seeds × 100 epochs) ===
+    [PolyMix(p=0.5, ±6 dB), CosineLR]
+    params: 656,091
+  [Abl_Full seed 0] F1-macro: 0.9986
+  [Abl_Full] saved best (seed 0, F1=0.9986) -> Abl_Full_6705_all_best.pt
+
+─── Final comparison ───
+Abl_Full                             0.9986 ± 0.0000  ['0.9986']
+
+  Best: Abl_Full
+
+Per-class F1 (mean over 1 seeds):
+  Class        Abl_Full
+  -----------------------
+  cel            1.000 
+  cla            0.998 
+  flu            1.000 
+  gac            0.993 
+  gel            0.994 
+  org            1.000 
+  pia            1.000 
+  sax            1.000 
+  tru            1.000 
+  vio            1.000 
+  voi            1.000 
+
+─── Threshold tuning on val set ───
+
+─── Test set, every seed (1 seeds, S2 sliding window) ───
+
+  Abl_Full
+    thr 0.3:  macro 0.5230 ± 0.0000  [0.523]   micro 0.6213 ± 0.0000
+    thr 0.4:  macro 0.5270 ± 0.0000  [0.527]   micro 0.6213 ± 0.0000
+    thr 0.5:  macro 0.5262 ± 0.0000  [0.526]   micro 0.6212 ± 0.0000

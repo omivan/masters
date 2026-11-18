@@ -1,0 +1,45 @@
+﻿Device: cuda
+Split: recording  Train: 4863  Val: 1238
+Running 1 config(s): ['Abl_AvgPool']
+
+=== Abl_AvgPool (5 seeds × 100 epochs) ===
+    [PolyMix(p=0.5, ±6 dB), CosineLR]
+    params: 656,091
+  [Abl_AvgPool seed 0] F1-macro: 0.7263
+  [Abl_AvgPool seed 1] F1-macro: 0.7310
+  [Abl_AvgPool seed 2] F1-macro: 0.7375
+  [Abl_AvgPool seed 3] F1-macro: 0.7377
+  [Abl_AvgPool seed 4] F1-macro: 0.7343
+  [Abl_AvgPool] saved best (seed 3, F1=0.7377) -> Abl_AvgPool_h035_rec_best.pt
+
+─── Final comparison ───
+Abl_AvgPool                          0.7334 ± 0.0043  ['0.7263', '0.7310', '0.7375', '0.7377', '0.7343']
+
+  Best: Abl_AvgPool
+
+Per-class F1 (mean over 5 seeds):
+  Class     Abl_AvgPool
+  -----------------------
+  cel            0.742 
+  cla            0.695 
+  flu            0.641 
+  gac            0.764 
+  gel            0.613 
+  org            0.815 
+  pia            0.848 
+  sax            0.687 
+  tru            0.741 
+  vio            0.624 
+  voi            0.896 
+
+─── Threshold tuning on val set ───
+
+  Abl_AvgPool:
+    thr=0.15  val F1=0.7115
+    thr=0.20  val F1=0.7223
+    thr=0.25  val F1=0.7336
+    thr=0.30  val F1=0.7377
+    thr=0.35  val F1=0.7447
+    thr=0.40  val F1=0.7452
+    thr=0.45  val F1=0.7518
+    thr=0.50  val F1=0.7519 ←

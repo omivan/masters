@@ -1,0 +1,11 @@
+﻿Device: cuda
+Split: all  Train: 6705  Val: 6705
+Running 6 config(s): ['Abl_NoMix', 'Abl_MelPons', 'Abl_NoPons', 'Abl_AvgPool', 'Abl_NoDelta', 'Abl_Base']
+
+=== Abl_NoMix (5 seeds × 100 epochs) ===
+    [CosineLR]
+    params: 656,091
+  [Abl_NoMix seed 0] F1-macro: 0.9988
+  [Abl_NoMix seed 1] F1-macro: 0.9988
+  [Abl_NoMix seed 2] F1-macro: 0.9988
+  [Abl_NoMix seed 3] F1-macro: 0.9988

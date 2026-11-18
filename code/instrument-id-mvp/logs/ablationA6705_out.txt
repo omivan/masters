@@ -1,0 +1,74 @@
+﻿Device: cuda
+Split: all  Train: 6705  Val: 6705
+Running 4 config(s): ['AblA_NoMix', 'AblA_MelPons', 'AblA_NoPons', 'AblA_NoDelta']
+
+=== AblA_NoMix (1 seeds × 100 epochs) ===
+    [CosineLR]
+    params: 656,091
+  [AblA_NoMix seed 0] F1-macro: 0.9988
+  [AblA_NoMix] saved best (seed 0, F1=0.9988) -> AblA_NoMix_6705_all_best.pt
+
+=== AblA_MelPons (1 seeds × 100 epochs) ===
+    [PolyMix(p=0.5, ±6 dB), CosineLR]
+    params: 655,659
+  [AblA_MelPons seed 0] F1-macro: 0.9973
+  [AblA_MelPons] saved best (seed 0, F1=0.9973) -> AblA_MelPons_6705_all_best.pt
+
+=== AblA_NoPons (1 seeds × 100 epochs) ===
+    [PolyMix(p=0.5, ±6 dB), CosineLR]
+    params: 654,603
+  [AblA_NoPons seed 0] F1-macro: 0.9959
+  [AblA_NoPons] saved best (seed 0, F1=0.9959) -> AblA_NoPons_6705_all_best.pt
+
+=== AblA_NoDelta (1 seeds × 100 epochs) ===
+    [PolyMix(p=0.5, ±6 dB), CosineLR]
+    params: 654,523
+  [AblA_NoDelta seed 0] F1-macro: 0.9986
+  [AblA_NoDelta] saved best (seed 0, F1=0.9986) -> AblA_NoDelta_6705_all_best.pt
+
+─── Final comparison ───
+AblA_NoMix                           0.9988 ± 0.0000  ['0.9988']
+AblA_MelPons                         0.9973 ± 0.0000  ['0.9973']
+AblA_NoPons                          0.9959 ± 0.0000  ['0.9959']
+AblA_NoDelta                         0.9986 ± 0.0000  ['0.9986']
+
+  Best: AblA_NoMix
+
+Per-class F1 (mean over 1 seeds):
+  Class      AblA_NoMix   AblA_MelPons    AblA_NoPons   AblA_NoDelta
+  --------------------------------------------------------------------
+  cel            1.000          1.000          0.997          1.000 
+  cla            1.000          0.998          0.995          1.000 
+  flu            1.000*         0.998          0.991          1.000*
+  gac            0.993*         0.988          0.988          0.992 
+  gel            0.994          0.994          0.994          0.994 
+  org            1.000          0.999          0.999          1.000 
+  pia            1.000          0.997          0.999          0.999 
+  sax            1.000*         0.999          0.994          1.000*
+  tru            1.000          0.999          0.999          1.000 
+  vio            1.000          0.999          0.998          1.000 
+  voi            1.000          1.000          0.999          0.999 
+
+─── Threshold tuning on val set ───
+
+─── Test set, every seed (1 seeds, S2 sliding window) ───
+
+  AblA_NoMix
+    thr 0.3:  macro 0.5358 ± 0.0000  [0.536]   micro 0.6245 ± 0.0000
+    thr 0.4:  macro 0.5316 ± 0.0000  [0.532]   micro 0.6201 ± 0.0000
+    thr 0.5:  macro 0.5294 ± 0.0000  [0.529]   micro 0.6160 ± 0.0000
+
+  AblA_MelPons
+    thr 0.3:  macro 0.5251 ± 0.0000  [0.525]   micro 0.6175 ± 0.0000
+    thr 0.4:  macro 0.5301 ± 0.0000  [0.530]   micro 0.6185 ± 0.0000
+    thr 0.5:  macro 0.5303 ± 0.0000  [0.530]   micro 0.6163 ± 0.0000
+
+  AblA_NoPons
+    thr 0.3:  macro 0.5267 ± 0.0000  [0.527]   micro 0.6255 ± 0.0000
+    thr 0.4:  macro 0.5315 ± 0.0000  [0.531]   micro 0.6285 ± 0.0000
+    thr 0.5:  macro 0.5317 ± 0.0000  [0.532]   micro 0.6267 ± 0.0000
+
+  AblA_NoDelta
+    thr 0.3:  macro 0.5515 ± 0.0000  [0.552]   micro 0.6382 ± 0.0000
+    thr 0.4:  macro 0.5459 ± 0.0000  [0.546]   micro 0.6334 ± 0.0000
+    thr 0.5:  macro 0.5476 ± 0.0000  [0.548]   micro 0.6331 ± 0.0000

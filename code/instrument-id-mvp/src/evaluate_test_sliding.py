@@ -32,7 +32,8 @@ from model import (BasicCNN, HarmonicCNN, DeltaHarmonicCNN, DeepHarmonicCNN, SED
                    DeepMelFreqCNN, DeepMelPonsCNN,
                    DeepMelLogPonsCNN, DeepMelHPSPonsCNN,
                    DeepMelMultiLogPonsCNN, DeepMelLogPonsMaxCNN,
-                   PonsMultiLayerCNN, LogPonsMultiLayerCNN)
+                   PonsMultiLayerCNN, LogPonsMultiLayerCNN,
+                   DeepMelPonsMaxCNN, DeepMelLogPonsMaxNoDeltaCNN, DeepMelLogPonsNoDeltaCNN)
 
 PROJECT_ROOT = Path(__file__).parent.parent
 CKPT_DIR     = PROJECT_ROOT / "checkpoints"
@@ -62,6 +63,9 @@ MODEL_MAP = {
     "DeepMelLogPonsMaxCNN": DeepMelLogPonsMaxCNN,
     "PonsMultiLayerCNN":   PonsMultiLayerCNN,
     "LogPonsMultiLayerCNN": LogPonsMultiLayerCNN,
+    "DeepMelPonsMaxCNN":   DeepMelPonsMaxCNN,
+    "DeepMelLogPonsMaxNoDeltaCNN": DeepMelLogPonsMaxNoDeltaCNN,
+    "DeepMelLogPonsNoDeltaCNN": DeepMelLogPonsNoDeltaCNN,
 }
 
 _mel_tf = T.MelSpectrogram(

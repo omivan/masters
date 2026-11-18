@@ -16,6 +16,7 @@ Usage:
 """
 
 import argparse
+import json
 import sys
 from pathlib import Path
 
@@ -32,7 +33,8 @@ from features import compute_mel_spectrogram
 
 PROJECT_ROOT = Path(__file__).parent.parent
 TRAIN_ROOT   = PROJECT_ROOT / "data" / "IRMAS" / "training" / "IRMAS-TrainingData"
-THRESHOLDS   = np.round(np.arange(0.30, 0.81, 0.05), 2)
+THRESHOLDS   = np.round(np.arange(0.10, 0.91, 0.05), 2)
+LOG_DIR      = PROJECT_ROOT / "logs"
 
 # Number of sources per mixture: equal shares of solo, duo and trio — an
 # uninformative choice that does not look at the test-set label statistics.
@@ -95,10 +97,15 @@ def main():
 
     for model in args.models:
         stems = [f"{model}_seed{s}" for s in range(args.seeds)]
-        val_f1 = np.array([[f1_score(Y, (s2_scores(st, X, device) >= t).astype(int),
-                                     average="macro", zero_division=0) for t in THRESHOLDS]
-                           for st in stems])                                    # [seeds, thr]
+        val_scores = [s2_scores(st, X, device) for st in stems]                # scored once per seed
+        val_f1 = np.array([[f1_score(Y, (s >= t).astype(int), average="macro", zero_division=0)
+                            for t in THRESHOLDS] for s in val_scores])          # [seeds, thr]
+        val_mi = np.array([[f1_score(Y, (s >= t).astype(int), average="micro", zero_division=0)
+                            for t in THRESHOLDS] for s in val_scores])
         best_t = THRESHOLDS[val_f1.mean(0).argmax()]
+        (LOG_DIR / f"threshold_polyval_{model}.json").write_text(json.dumps(dict(
+            thresholds=THRESHOLDS.tolist(), macro=val_f1.tolist(), micro=val_mi.tolist(),
+            n_mixtures=len(X), labels_per_clip=float(Y.sum(1).mean()), selected=float(best_t))))
         test_f1 = [f1_score(y_test, (clip_scores(st, test_paths, device) >= best_t).astype(int),
                             average="macro", zero_division=0) for st in stems]
         test_mi = [f1_score(y_test, (clip_scores(st, test_paths, device) >= best_t).astype(int),

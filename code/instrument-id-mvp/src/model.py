@@ -710,6 +710,42 @@ class DeepMelMaxCNN(DeepMelCNN):
         _use_max_pool(self)
 
 
+class DeepMelPonsMaxCNN(DeepMelPonsCNN):
+    """Ablation of the final model: timbre filters on the mel axis (no log-frequency axis)."""
+
+    def __init__(self, num_classes: int = NUM_CLASSES):
+        super().__init__(num_classes)
+        _use_max_pool(self)
+
+
+class DeepMelLogPonsNoDeltaCNN(DeepMelLogPonsCNN):
+    """Ablation of the (average-pooling) final model: log-mel input only, without Δ and Δ²."""
+
+    IN_CHANNELS = 1
+
+    def forward(self, x: torch.Tensor) -> torch.Tensor:
+        x = self._harmonic_stack(x)
+        x = self.block1(x)
+        x = self.block2(x)
+        x = self.block3(x)
+        x = self.block4(x)
+        return self.classifier(x)
+
+
+class DeepMelLogPonsMaxNoDeltaCNN(DeepMelLogPonsMaxCNN):
+    """Ablation of the final model: log-mel input only, without the Δ and Δ² channels."""
+
+    IN_CHANNELS = 1
+
+    def forward(self, x: torch.Tensor) -> torch.Tensor:
+        x = self._harmonic_stack(x)
+        x = self.block1(x)
+        x = self.block2(x)
+        x = self.block3(x)
+        x = self.block4(x)
+        return self.classifier(x)
+
+
 class _SE(nn.Module):
     """Squeeze-and-Excitation channel attention (Hu et al. 2018)."""
     def __init__(self, channels: int, reduction: int = 8):

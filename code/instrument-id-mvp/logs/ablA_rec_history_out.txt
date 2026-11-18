@@ -1,0 +1,75 @@
+﻿Device: cuda
+Split: recording  Train: 4863  Val: 1238
+Running 3 config(s): ['AblA_NoMix', 'AblA_MelPons', 'AblA_NoOurs']
+
+=== AblA_NoMix (1 seeds × 100 epochs) ===
+    [CosineLR]
+    params: 656,091
+  [AblA_NoMix seed 0] F1-macro: 0.7221
+  [AblA_NoMix] saved best (seed 0, F1=0.7221) -> AblA_NoMix_ep100_rec_best.pt
+
+=== AblA_MelPons (1 seeds × 100 epochs) ===
+    [PolyMix(p=0.5, ±6 dB), CosineLR]
+    params: 655,659
+  [AblA_MelPons seed 0] F1-macro: 0.7302
+  [AblA_MelPons] saved best (seed 0, F1=0.7302) -> AblA_MelPons_ep100_rec_best.pt
+
+=== AblA_NoOurs (1 seeds × 100 epochs) ===
+    [CosineLR]
+    params: 655,659
+  [AblA_NoOurs seed 0] F1-macro: 0.7321
+  [AblA_NoOurs] saved best (seed 0, F1=0.7321) -> AblA_NoOurs_ep100_rec_best.pt
+
+─── Final comparison ───
+AblA_NoMix                           0.7221 ± 0.0000  ['0.7221']
+AblA_MelPons                         0.7302 ± 0.0000  ['0.7302']
+AblA_NoOurs                          0.7321 ± 0.0000  ['0.7321']
+
+  Best: AblA_NoOurs
+
+Per-class F1 (mean over 1 seeds):
+  Class      AblA_NoMix   AblA_MelPons    AblA_NoOurs
+  -----------------------------------------------------
+  cel            0.676          0.747*         0.685 
+  cla            0.720*         0.674          0.634 
+  flu            0.579          0.611          0.634*
+  gac            0.784          0.769          0.814*
+  gel            0.617          0.613          0.615 
+  org            0.839*         0.830          0.821 
+  pia            0.877          0.884          0.886*
+  sax            0.626          0.664          0.690*
+  tru            0.729          0.733          0.741*
+  vio            0.611          0.614          0.637*
+  voi            0.885          0.896*         0.895 
+
+─── Threshold tuning on val set ───
+
+  AblA_NoMix:
+    thr=0.15  val F1=0.7215
+    thr=0.20  val F1=0.7211
+    thr=0.25  val F1=0.7212
+    thr=0.30  val F1=0.7221
+    thr=0.35  val F1=0.7233
+    thr=0.40  val F1=0.7250
+    thr=0.45  val F1=0.7266 ←
+    thr=0.50  val F1=0.7252
+
+  AblA_MelPons:
+    thr=0.15  val F1=0.7003
+    thr=0.20  val F1=0.7201
+    thr=0.25  val F1=0.7268
+    thr=0.30  val F1=0.7302
+    thr=0.35  val F1=0.7338
+    thr=0.40  val F1=0.7376
+    thr=0.45  val F1=0.7381 ←
+    thr=0.50  val F1=0.7331
+
+  AblA_NoOurs:
+    thr=0.15  val F1=0.7298
+    thr=0.20  val F1=0.7325
+    thr=0.25  val F1=0.7335 ←
+    thr=0.30  val F1=0.7321
+    thr=0.35  val F1=0.7318
+    thr=0.40  val F1=0.7272
+    thr=0.45  val F1=0.7252
+    thr=0.50  val F1=0.7260

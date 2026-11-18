@@ -1,0 +1,460 @@
+% !TeX program = xelatex
+% !TeX encoding = utf8
+% Доповідь на ПМК-2026. Збірка: xelatex -output-directory=output pmk2026.tex (двічі)
+
+\documentclass[10pt, aspectratio=169]{beamer}
+\usepackage{fontspec}
+\setsansfont{Arial}
+\usepackage[english, ukrainian]{babel}
+
+\usepackage{graphicx}
+\usepackage{tabularray}
+\usepackage{mathtools,amsfonts}
+\usepackage{xurl}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\pgfkeys{/pgf/number format/.cd, use comma, fixed, fixed zerofill}
+
+% horizontal bar chart: #1 = title, #2 = x range, #3 = bars (\addplot ...), #4 = extra drawing
+\newcommand{\hbars}[6]{%
+    \begin{tikzpicture}
+        \begin{axis}[xbar, bar shift=0pt, bar width=11pt, width=#1, height=#2,
+            xmin=#3, xmax=#4, ytick={1,...,5}, enlarge y limits=0.13,
+            yticklabel style={font=\footnotesize, align=right},
+            xticklabel={\pgfmathprintnumber[assume math mode=true, precision=2]{\tick}},
+            xticklabel style={font=\footnotesize},
+            nodes near coords={\pgfmathprintnumber[assume math mode=true, precision=3]{\pgfplotspointmeta}},
+            nodes near coords style={font=\footnotesize},
+            title style={font=\small}, axis x line*=bottom, axis y line*=left, xmajorgrids, grid style={gray!25},
+            #5]
+            #6
+        \end{axis}
+    \end{tikzpicture}}
+
+\usetheme{Boadilla}
+\usecolortheme{seahorse}
+\setbeamertemplate{navigation symbols}{}
+\setbeamercolor{block title}{bg=blue!20, fg=black}
+\setbeamertemplate{itemize items}[circle]
+
+\title[Розпізнавання музичних інструментів]{Модель розпізнавання музичних інструментів\\у багатоінструментних звукових записах}
+\author[Омельченко І.~Ю.]{Омельченко Іван Юрійович}
+\institute[КПІ ім. Ігоря Сікорського]{ФПСПМ, кафедра прикладної математики}
+\date[ПМК-2026]{ПМК-2026, 18--20 листопада 2026}
+
+\newcommand{\num}[1]{\textbf{#1}}
+
+\begin{document}
+
+% ---------------------------------------------------------------------------
+\begin{frame}
+    \begin{center}
+        \small Національний технічний університет України\\
+        «Київський політехнічний інститут імені Ігоря Сікорського»\\
+        Факультет програмних систем та прикладної математики\\
+        Кафедра прикладної математики
+    \end{center}
+    \vspace{2mm}
+    \begin{block}{}
+        \centering\Large\vspace{1mm}
+        Модель розпізнавання музичних інструментів\\у багатоінструментних звукових записах
+        \vspace{1mm}
+    \end{block}
+    \vspace{6mm}
+    \small
+    \textbf{Доповідач:} магістрант гр. КМ-51мп Омельченко Іван Юрійович\\[2mm]
+    \textbf{Науковий керівник:} доктор фіз.-мат. наук, професор\\
+    Лось Валерій Миколайович
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}[t]{Актуальність}
+    \begin{itemize}
+        \item Цифрові музичні колекції містять мільйони записів, більшість без опису інструментального складу.
+        \item Інформація про інструменти потрібна для:
+        \begin{itemize}
+            \item каталогізації та пошуку: сервіси автоматичного тегування Cyanite, Musiio (придбаний SoundCloud у 2022 р.);
+            \item рекомендаційних систем і добору музики видавцями та бібліотеками;
+            \item програм зведення звуку: iZotope Neutron визначає інструмент доріжки й пропонує налаштування обробки;
+            \item опису архівів культурної спадщини.
+        \end{itemize}
+        \item Колекція традиційної музики світу ЮНЕСКО: 127 альбомів, 1657 творів з понад 70 країн, записаних з 1961 р. Подібні архіви етнографічних записів описуються вручну фахівцями.
+        \item Ручне анотування великих колекцій потребує значних витрат часу.
+        \item Комерційні рішення закриті: методи та дані не публікуються.
+    \end{itemize}
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}[t]{Постановка задачі}
+    \small
+    \begin{columns}[T]
+        \begin{column}{0.49\textwidth}
+            \begin{block}{Мета дослідження}
+                Підвищення точності розпізнавання музичних інструментів у багатоінструментних звукових записах.
+            \end{block}
+            \begin{block}{Предмет дослідження}
+                Моделі та методи побудови згорткових нейронних мереж для розпізнавання музичних інструментів, що враховують тембральну та часову будову звуку.
+            \end{block}
+        \end{column}
+        \begin{column}{0.49\textwidth}
+            \begin{block}{Об'єкт дослідження}
+                Процес автоматичного розпізнавання музичних інструментів у багатоінструментних звукових записах на основі згорткових нейронних мереж.
+            \end{block}
+            \begin{block}{Кінцевий результат}
+                Модель на основі згорткової нейронної мережі для автоматичного розпізнавання музичних інструментів у звукових записах.
+            \end{block}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}[t]{Завдання дослідження}
+    \begin{enumerate}
+        \item Проаналізувати існуючі рішення задачі розпізнавання музичних інструментів у звукових записах.
+        \item Розробити математичне забезпечення моделі:
+        \begin{itemize}
+            \item розробити архітектуру згорткової нейроної мережі для багатокласової класифікації;
+            \item розробити темброві фільтри на логарифмічній частотній осі;
+            \item розробити метод навчання на синтетичних багатоінструментних сумішах.
+        \end{itemize}
+        \item Провести експериментальну перевірку на наборі даних IRMAS.
+        \item Порівняти результати з існуючими рішеннями в однакових умовах.
+    \end{enumerate}
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}[t]{Набір даних IRMAS}
+    \begin{columns}[T]
+        \begin{column}{0.42\textwidth}
+            \footnotesize
+            Стандартний набір для розпізнавання інструментів у багатоінструментній музиці [3].
+            \begin{itemize}
+                \item 11 класів: віолончель, кларнет, флейта, акустична гітара, електрогітара, орган, фортепіано, саксофон, труба, скрипка, голос.
+                \item \textbf{Навчальна вибірка:} 6705 фрагментів по 3 с, кожен з однією міткою — переважаючим інструментом (інші можуть звучати фоном).
+                \item \textbf{Тестова вибірка:} 2874 записи 5--20 с, у кожному розмічено від 1 до 5 інструментів (у середньому 1,71).
+                \item Тестові записи: 43\% з одним інструментом, 44\% — з двома, 13\% — з трьома й більше.
+            \end{itemize}
+        \end{column}
+        \begin{column}{0.56\textwidth}
+            \vspace{6mm}
+            \includegraphics[width=\linewidth]{Images/pmk/01_rozpodil_klasiv.png}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}[t]{Набір даних IRMAS: тривалість звучання}
+    \centering
+    \includegraphics[width=0.74\linewidth]{Images/pmk/01b_tryvalist_za_klasamy.png}
+    \raggedright\small
+    \begin{itemize}
+        \item Навчальні дані — 5,6 год фрагментів по 3 с, тестові — 13,5 год записів; близько двох третин тестових записів тривають 20 с.
+        \item Класи незбалансовані: у тесті найбільше голосу, фортепіано й електрогітари, найменше кларнета (62 записи) і віолончелі (111).
+        \item Модель навчається на фрагментах з одним інструментом, а тестується на довших записах з кількома — це головна складність задачі.
+    \end{itemize}
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}[t]{Подання звуку: від сигналу до мел-спектрограми}
+    \small\textbf{Існуюче рішення:} мел-спектрограму як вхід згорткової мережі використовують Хан [1] і Понс [2]; у розробленій моделі це подання не змінюється.
+    \vspace{1mm}
+
+    \centering
+    \includegraphics[width=0.84\linewidth]{Images/pmk/pmk_00_vid_zvuku_do_mel.png}
+    \raggedright\small
+    \begin{enumerate}
+        \item Сигнал (22\,050 Гц) ділиться на кадри по 46 мс з кроком 23 мс.
+        \item Перетворення Фур'є кожного кадру дає спектрограму: 513 смуг до 11 кГц, лінії — обертони звуку.
+        \item 128 мел-фільтрів і логарифм дають мел-спектрограму $128\times130$ (3 с): як і слух людини, вона детальна на низьких частотах і стиснена на високих.
+    \end{enumerate}
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}[t]{Огляд існуючих рішень}
+    \footnotesize
+    \begin{tblr}{
+        colspec = {X[2.2,l] X[3.2,l] Q[c] Q[c] Q[c]},
+        hlines, vlines, row{1} = {font=\bfseries, bg=blue!12},
+        rowsep = 1pt,
+    }
+        Рішення & Підхід & Параметрів & F1 мікро & F1 макро \\
+        Бош та ін., 2012 [3] & ручні ознаки тембру, SVM, попереднє розділення джерел & — & 0,503 & 0,432 \\
+        Хан та ін., 2017 [1] & глибока згорткова мережа (8 шарів 3×3), вікно 1 с, агрегація S2 & 1,45 млн & 0,602 & 0,503 \\
+        Понс та ін., 2017 [2] & музично обґрунтовані фільтри: вертикальні (тембр) і горизонтальні (час) & 0,74 млн & 0,589 & 0,516 \\
+    \end{tblr}
+
+    \vspace{3mm}
+    \normalsize
+    \textbf{Обмеження існуючих рішень:}
+    \begin{itemize}
+        \item Моделі навчаються на фрагментах з \textbf{одним} інструментом, а застосовуються до записів з \textbf{кількома}.
+        \item Темброві фільтри Понса діють на мел-осі, де октава займає від \num{3} до \num{28} смуг залежно від регістру: той самий фільтр охоплює різні музичні інтервали.
+    \end{itemize}
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}[t]{Згорткові фільтри для спектрограм}
+    \centering
+    \includegraphics[width=0.84\linewidth]{Images/pmk/pmk_00b_typy_filtriv.png}
+    \raggedright
+    \begin{itemize}
+        \item Тембровий фільтр [2] описує форму спектра в одному кадрі: обертони, резонанси корпусу, шумові складові.
+        \item Часовий фільтр [2] описує зміну звуку в часі: атака, загасання, вібрато; квадратний — локальні деталі.
+    \end{itemize}
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}[t]{Архітектура розробленої моделі}
+    \centering
+    \begin{tikzpicture}[
+        box/.style={draw, rounded corners=2pt, fill=blue!8, align=center, font=\scriptsize,
+                    minimum height=13mm, text width=24mm},
+        own/.style={box, fill=orange!20},
+        arr/.style={-{Stealth[length=2mm]}, thick}]
+        \node[box] (in) {Вхід $128\times130$:\\мел-спектрограма\\фрагмента 3 с};
+        \node[box, right=4mm of in, text width=31mm] (l1) {\textbf{Перший шар}\\(типи фільтрів за [2])\\16 квадратних $3\times3$\\\colorbox{orange!35}{\parbox{27mm}{\centering 8 тембрових $49\times1$\\на логарифмічній осі}}\\8 часових $1\times31$ (0,7 с)};
+        \node[box, right=4mm of l1] (bl) {3 згорткові блоки\\$3\times3$: 64, 128, 256\\пакетна нормалізація,\\випрямлення};
+        \node[box, right=4mm of bl] (cl) {Усереднення $2\times2$\\повнозв'язні шари\\$1024\to256\to11$,\\сигмоїда};
+        \draw[arr] (in) -- (l1); \draw[arr] (l1) -- (bl); \draw[arr] (bl) -- (cl);
+        \node[box, below=7mm of in] (rec) {Запис 5--20 с};
+        \node[box, right=4mm of rec, text width=31mm] (win) {Ковзне вікно 3 с,\\крок 1,5 с};
+        \node[box, right=4mm of win] (agg) {Агрегація S2 [1]:\\сума ймовірностей\\вікон / максимум};
+        \node[own, right=4mm of agg] (thr) {Поріг 0,35, обраний\\на синтетичній\\валідаційній вибірці};
+        \draw[arr] (rec) -- (win); \draw[arr] (win) -- (agg); \draw[arr] (agg) -- (thr);
+    \end{tikzpicture}
+
+    \vspace{2mm}
+    \raggedright\small
+    \begin{itemize}
+        \item \textbf{Темброві} фільтри охоплюють багато частотних смуг одного кадру й описують форму спектра: обертони, резонанси корпусу, шумові складові.
+        \item \textbf{Часові} фільтри охоплюють 0,7 с однієї смуги: атака, вібрато, загасання звуку.
+        \item Вихід — 11 незалежних імовірностей присутності інструментів (багатоміткова класифікація).
+        \item \num{656} тис. параметрів — у \num{2,2} раза менше, ніж у моделі [1]; навчання — на синтетичних сумішах фрагментів.
+    \end{itemize}
+    \footnotesize Помаранчевим позначено запропоновані складові, посиланнями — запозичені з робіт [1], [2].
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}[t]{Темброві фільтри на логарифмічній частотній осі}
+    \small
+    \begin{columns}[T]
+        \begin{column}{0.5\textwidth}
+            \textbf{Проблема мел-осі.} Кількість мел-смуг в октаві $[f; 2f]$:
+            \[
+                N_{\text{окт}}(f) = \frac{2595}{\Delta\mu}\,\log_{10}\frac{700 + 2f}{700 + f},\quad \Delta\mu \approx 24{,}6~\text{мел}
+            \]
+            октава 55--110 Гц — \num{3} смуги, 3,5--7 кГц — \num{28} смуг: фільтр сталої висоти охоплює від 1 до 5 октав залежно від регістру.
+        \end{column}
+        \begin{column}{0.48\textwidth}
+            \textbf{Запропоновано.} Темброві фільтри застосовуються на логарифмічній осі з частотами
+            \[
+                \varphi_\ell = f_{\min}\cdot 2^{\ell/\beta},\quad f_{\min} = 32{,}7~\text{Гц},\ \beta = 24.
+            \]
+            Зміна висоти ноти на $d$ півтонів зсуває обертони на $\beta d/12$ смуг без зміни форми: фільтр висотою 49 смуг (дві октави) однаково описує тембр на будь-якій висоті.
+        \end{column}
+    \end{columns}
+
+    \vspace{3mm}
+    \centering
+    \begin{tikzpicture}[
+        box/.style={draw, rounded corners=2pt, fill=blue!8, align=center, font=\scriptsize,
+                    minimum height=11mm, text width=21mm},
+        own/.style={box, fill=orange!20},
+        arr/.style={-{Stealth[length=2mm]}, thick}]
+        \node[box] (m) {Мел-спектрограма\\128 смуг};
+        \node[own, right=7mm of m] (lg) {Логарифмічна вісь\\24 смуги на октаву};
+        \node[own, right=6mm of lg] (f) {8 тембрових\\фільтрів $49\times1$};
+        \node[own, right=7mm of f] (back) {Мел-вісь\\128 смуг};
+        \node[box, right=5mm of back, text width=24mm] (cat) {Об'єднання\\з квадратними\\та часовими};
+        \draw[arr] (m) -- node[above, font=\scriptsize] {$P$} (lg);
+        \draw[arr] (lg) -- (f);
+        \draw[arr] (f) -- node[above, font=\scriptsize] {$Q$} (back);
+        \draw[arr] (back) -- (cat);
+    \end{tikzpicture}
+
+    \vspace{2mm}
+    \raggedright
+    $P$, $Q$ — фіксовані (ненавчувані) матриці лінійної інтерполяції між осями: перехід на логарифмічну вісь не додає моделі жодного параметра.
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}[t]{Розташування обертонів на мел-осі та логарифмічній осі}
+    \centering
+    \includegraphics[width=0.72\linewidth]{Images/pmk/pmk_00c_mel_vs_log.png}
+    \raggedright\small
+    \begin{itemize}
+        \item Гама: той самий тембр (обертони $f, 2f, \dots, 8f$) зіграно в чотирьох октавах, від 220 до 1760 Гц.
+        \item На мел-осі обертони з висотою ноти зближуються: у фільтр потрапляє 8, 5, 4, 3 обертони — для фільтра це різні тембри.
+        \item На логарифмічній осі набір обертонів лише зсувається вгору на 24 смуги за октаву: у фільтрі завжди перші 4 обертони.
+    \end{itemize}
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}[t]{Навчання на синтетичних сумішах}
+    \small
+    Навчальні фрагменти містять один інструмент, а записи для розпізнавання — кілька. Під час навчання половина фрагментів пакета змішується з іншим фрагментом, звуки додаються в лінійній потужності:
+    \[
+        \tilde M_i = \ln\!\left(e^{M_i} + g_i\,e^{M_{\pi(i)}}\right),\qquad
+        \tilde y_i = y_i \vee y_{\pi(i)},
+    \]
+    $M$ — логарифмічна мел-спектрограма, $\pi$ — випадкова перестановка пакета, $g_i$ — різниця гучностей у межах $\pm6$ дБ, $y$ — двійковий вектор міток.
+
+    \vspace{2mm}
+    \centering
+    \begin{tikzpicture}[
+        box/.style={draw, rounded corners=2pt, fill=blue!8, align=center, font=\scriptsize,
+                    minimum height=11mm, text width=30mm},
+        own/.style={box, fill=orange!20, text width=40mm},
+        arr/.style={-{Stealth[length=2mm]}, thick}]
+        \node[box] (a) {Фрагмент 1: скрипка\\$y = \{\text{скрипка}\}$};
+        \node[box, below=3mm of a] (b) {Фрагмент 2: фортепіано\\$y = \{\text{фортепіано}\}$, $-3$ дБ};
+        \node[own, right=14mm of a, yshift=-7mm] (mix) {Суміш: скрипка + фортепіано\\$\tilde y = \{\text{скрипка, фортепіано}\}$};
+        \draw[arr] (a.east) -- (mix.west |- a.east);
+        \draw[arr] (b.east) -- (mix.west |- b.east);
+    \end{tikzpicture}
+
+    \vspace{2mm}
+    \raggedright
+    \begin{itemize}
+        \item На відміну від mixup [4], суміш відповідає фізичному додаванню звуків, а мітки залишаються двійковими (об'єднання).
+        \item Суміші нові на кожній епосі: модель довше навчається без перенавчання.
+    \end{itemize}
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}[t]{Криві навчання розробленої моделі}
+    \centering
+    \includegraphics[width=0.8\linewidth]{Images/pmk/11_kryvi_navchannia.png}
+    \raggedright\small
+    \begin{itemize}
+        \item F1-міра на валідаційній вибірці зростає до $\approx0{,}74$ і стабілізується після 80 епох; розкид між запусками зменшується разом із кроком навчання.
+        \item Валідаційні втрати не зростають до кінця навчання: перенавчання немає.
+    \end{itemize}
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}[t]{Вибір порогу рішення}
+    \small
+    \begin{itemize}
+        \item Обрано поріг $\tau = \num{0,35}$ — максимум F1-міри на валідаційній вибірці: інструмент вважається присутнім, якщо його оцінка становить не менше 35\% від оцінки найвпевненішого інструмента запису.
+        \item Нижчий поріг підвищує повноту, але додає зайві інструменти; вищий — навпаки. На тесті F1 майже не змінюється в діапазоні 0,30--0,45: модель стійка до вибору порогу.
+    \end{itemize}
+    \centering
+    \includegraphics[width=0.67\linewidth]{Images/pmk/06_chutlyvist_do_porogu.png}
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}[t]{Порівняння з існуючими рішеннями}
+    \footnotesize Тестова вибірка IRMAS: 2874 записи 5--20 с. Відтворення [1], [2] навчено на тих самих 6705 фрагментах за протоколами статей (1 запуск); розроблена модель — середнє за 5 запусками.
+    \vspace{1mm}
+
+    \centering
+    \hbars{0.47\textwidth}{4.75cm}{0.40}{0.585}{title={Макроусереднена F1-міра},
+        yticklabels={Хан {[1]}\\стаття, Понс {[2]}\\стаття, Хан {[1]}\\відтворення, Понс {[2]}\\відтворення, Розроблена\\модель}}{
+        \addplot[fill=gray!35, draw=gray] coordinates {(0.503,1) (0.516,2)};
+        \addplot[fill=orange!70, draw=orange!80!black] coordinates {(0.489,3) (0.495,4)};
+        \addplot[fill=blue!55, draw=blue!70!black, every node near coord/.append style={xshift=5mm}, error bars/.cd, x dir=both, x explicit,
+                 error bar style={black}] coordinates {(0.540,5) +- (0.012,0)};}
+    \hfill
+    \hbars{0.47\textwidth}{4.75cm}{0.50}{0.685}{title={Мікроусереднена F1-міра}, yticklabels={,,,,}}{
+        \addplot[fill=gray!35, draw=gray] coordinates {(0.602,1) (0.589,2)};
+        \addplot[fill=orange!70, draw=orange!80!black] coordinates {(0.596,3) (0.591,4)};
+        \addplot[fill=blue!55, draw=blue!70!black, every node near coord/.append style={xshift=5mm}, error bars/.cd, x dir=both, x explicit,
+                 error bar style={black}] coordinates {(0.633,5) +- (0.007,0)};}
+
+    \raggedright\small
+    \begin{itemize}
+        \item Перевага над відтвореннями: \num{+0,045}--\num{0,051} (макро), \num{+0,037}--\num{0,042} (мікро); навіть найгірший із 5 запусків (0,528) вищий за результати статей.
+        \item Модель точніша за інші: точність мікро \num{0,707} проти 0,632--0,635 при вищій повноті (0,573 проти 0,553--0,564).
+    \end{itemize}
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}[t]{Результати за класами}
+    \centering
+    \includegraphics[width=0.94\linewidth]{Images/pmk/05_klasy_porivniannia.png}
+    \raggedright\small
+    \begin{itemize}
+        \item Найкраще розпізнаються голос (\num{0,94}) і саксофон (\num{0,74}).
+        \item Найгірше — кларнет (\num{0,23}) і віолончель (\num{0,33}): лише 62 і 111 тестових записів, тембр схожий на інші духові та смичкові.
+        \item Розроблена модель найкраща для 9 з 11 класів (для фортепіано, саксофона й скрипки — з невеликою перевагою); електрогітару й орган краще розпізнає модель Понса [2].
+    \end{itemize}
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}[t]{Внесок запропонованих складових}
+    \footnotesize Навчання на 6705 фрагментах, 100 епох, поріг 0,35. Розроблена модель — 5 запусків (відрізок — ст. відхилення), інші — 1 запуск. Вертикальні лінії — результати статей: Хан [1] 0,503 (пунктир), Понс [2] 0,516 (штрих-пунктир).
+    \vspace{1mm}
+
+    \begin{columns}[T]
+        \begin{column}{0.56\textwidth}
+            \pgfplotsset{every axis/.append style={ytick={1,...,4}}}
+            \hbars{0.8\linewidth}{4.9cm}{0.495}{0.575}{title={Макроусереднена F1-міра (тест)},
+                yticklabels={без обох\\складових, фільтри\\на мел-осі, без сумішей, Розроблена\\модель}}{
+                \addplot[fill=gray!45, draw=gray] coordinates {(0.522,1) (0.528,2) (0.532,3)};
+                \addplot[fill=blue!55, draw=blue!70!black, every node near coord/.append style={xshift=15mm}, error bars/.cd, x dir=both, x explicit,
+                         error bar style={black}] coordinates {(0.540,4) +- (0.012,0)};
+                \draw[dotted, thick, gray!80!black] (axis cs:0.503,0.4) -- (axis cs:0.503,4.6);
+                \draw[dashdotted, thick, gray!80!black] (axis cs:0.516,0.4) -- (axis cs:0.516,4.6);}
+        \end{column}
+        \begin{column}{0.43\textwidth}
+            \small
+            \textbf{Різниця з розробленою моделлю} (95\% інтервал, бутстреп за тестовими записами):
+            \begin{itemize}
+                \item логарифмічна вісь: \num{+0,012} [0,003; 0,021];
+                \item синтетичні суміші: \num{+0,008} [$-$0,002; 0,018];
+                \item обидві разом: \num{+0,017} [0,007; 0,029], мікро-F1 \num{+0,023}.
+            \end{itemize}
+            Без обох складових модель відповідає фільтрам Понса на мел-осі.
+        \end{column}
+    \end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}[t]{Висновки}
+    \small
+    \begin{enumerate}
+        \item Розроблено модель на основі згорткової нейронної мережі для розпізнавання музичних інструментів у багатоінструментних записах (\num{0,66} млн параметрів): темброві фільтри працюють на логарифмічній частотній осі й однаково описують тембр на будь-якій висоті ноти.
+        \item Запропоновано метод навчання на синтетичних сумішах з додаванням у лінійній потужності: він наближає умови навчання до умов застосування й дозволяє навчати довше без перенавчання.
+        \item На наборі IRMAS модель досягає макроусередненої F1-міри \num{0,540 ± 0,012} і мікроусередненої \num{0,633 ± 0,007}, що перевищує опубліковані результати Хана (0,503 / 0,602) і Понса (0,516 / 0,589) та їхні відтворення в однакових умовах (0,489 / 0,596 і 0,495 / 0,591).
+    \end{enumerate}
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}[t]{Наукова новизна та практична цінність}
+    \small
+    \begin{block}{Попередня наукова новизна}
+        \begin{itemize}
+            \item Розроблено нову архітектуру згорткової нейронної мережі для розпізнавання музичних інструментів у багатоінструментних записах.
+            \item Темброві фільтри застосовано на логарифмічній частотній осі замість мел-осі: фільтр сталої висоти охоплює однаковий музичний інтервал на будь-якій висоті ноти.
+            \item Запропоновано метод навчання на синтетичних багатоінструментних сумішах з додаванням у лінійній потужності та об'єднанням міток.
+            \item Запропоновано вибір порогу рішення на синтетичній багатоінструментній валідаційній вибірці без використання тестових даних.
+        \end{itemize}
+    \end{block}
+    \begin{block}{Практична цінність}
+        \begin{itemize}
+            \item Модель у 2,2 раза менша за модель Хана та точніша за неї; розпізнає записи довільної тривалості.
+            \item Може використовуватись для каталогізації, пошуку та рекомендації музики, автоматичного налаштування обробки в програмах зведення звуку.
+        \end{itemize}
+    \end{block}
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}[t]{Література}
+    \small
+    \begin{enumerate}
+        \item Han Y., Kim J., Lee K. Deep convolutional neural networks for predominant instrument recognition in polyphonic music // IEEE/ACM Transactions on Audio, Speech, and Language Processing. – 2017. – Vol. 25, № 1. – P. 208–221.
+        \item Pons J., Slizovskaia O., Gong R., Gómez E., Serra X. Timbre analysis of music audio signals with convolutional neural networks // Proc. 25th European Signal Processing Conference (EUSIPCO). – 2017. – P. 2744–2748.
+        \item Bosch J. J., Janer J., Fuhrmann F., Herrera P. A comparison of sound segregation techniques for predominant instrument recognition in musical audio signals // Proc. 13th ISMIR Conference. – 2012. – P. 559–564.
+        \item Zhang H., Cisse M., Dauphin Y. N., Lopez-Paz D. mixup: beyond empirical risk minimization // Proc. 6th International Conference on Learning Representations (ICLR). – 2018.
+    \end{enumerate}
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}
+    \centering\Huge Дякую за увагу!
+\end{frame}
+
+\end{document}

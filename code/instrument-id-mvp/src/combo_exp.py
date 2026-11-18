@@ -14,6 +14,7 @@ Usage:
 """
 
 import argparse
+import json
 import math
 import random
 import sys
@@ -38,7 +39,8 @@ from model import (BasicCNN, HarmonicCNN, DeltaHarmonicCNN, DeepHarmonicCNN, SED
                    DeepMelFreqCNN, DeepMelPonsCNN,
                    DeepMelLogPonsCNN, DeepMelHPSPonsCNN,
                    DeepMelMultiLogPonsCNN, DeepMelLogPonsMaxCNN,
-                   PonsMultiLayerCNN, LogPonsMultiLayerCNN)
+                   PonsMultiLayerCNN, LogPonsMultiLayerCNN,
+                   DeepMelPonsMaxCNN, DeepMelLogPonsMaxNoDeltaCNN, DeepMelLogPonsNoDeltaCNN)
 
 PROJECT_ROOT = Path(__file__).parent.parent
 DEFAULT_TRAIN_ROOT = PROJECT_ROOT / "data" / "IRMAS" / "training"
@@ -226,6 +228,24 @@ def run_val_epoch(model, loader, criterion, device):
     return total / len(loader.dataset)
 
 
+def run_val_full(model, loader, criterion, device, threshold=0.5):
+    """Validation loss and macro/micro F1 at `threshold` in one pass (for --history)."""
+    model.eval()
+    total, probs, targets = 0.0, [], []
+    with torch.no_grad():
+        for x, y in loader:
+            x, y = x.to(device), y.to(device)
+            out = model(x)
+            total += criterion(out, y).item() * x.size(0)
+            probs.append(torch.sigmoid(out).cpu().numpy())
+            targets.append(y.cpu().numpy().astype(int))
+    p = (np.vstack(probs) >= threshold).astype(int)
+    t = np.vstack(targets)
+    return (total / len(loader.dataset),
+            f1_score(t, p, average="macro", zero_division=0),
+            f1_score(t, p, average="micro", zero_division=0))
+
+
 def evaluate(model, loader, device, threshold=0.3):
     model.eval()
     preds, targets = [], []
@@ -313,7 +333,8 @@ def train_seeds(name, model_cls, train_paths, train_labels, val_paths, val_label
     best_state = None
     best_seed  = -1
 
-    seed_bar = tqdm(range(args.seeds), desc=f"{name[:20]} seeds", unit="seed", position=1, leave=False)
+    seed_bar = tqdm(range(args.first_seed, args.first_seed + args.seeds), desc=f"{name[:20]} seeds",
+                    unit="seed", position=1, leave=False)
     for seed in seed_bar:
         set_seed(seed)
 
@@ -338,6 +359,8 @@ def train_seeds(name, model_cls, train_paths, train_labels, val_paths, val_label
             if cosine_lr else None
         )
 
+        history = {"epoch": [], "lr": [], "train_loss": [], "val_loss": [],
+                   "val_f1_macro": [], "val_f1_micro": []}
         epoch_bar = tqdm(range(1, args.epochs + 1), desc=f"seed {seed}", unit="ep",
                          position=2, leave=False)
         for epoch in epoch_bar:
@@ -346,13 +369,25 @@ def train_seeds(name, model_cls, train_paths, train_labels, val_paths, val_label
             else:
                 tl = run_epoch(model, train_loader, criterion, optimizer, device,
                                use_polymix=use_polymix, polymix_probs=polymix_probs)
-            vl = run_val_epoch(model, val_loader, criterion, device)
+            lr_now = optimizer.param_groups[0]["lr"]          # lr used during this epoch
+            if args.history:
+                vl, vf_mac, vf_mic = run_val_full(model, val_loader, criterion, device,
+                                                  threshold=args.history_thr)
+                for k, v in zip(history, (epoch, lr_now, tl, vl, vf_mac, vf_mic)):
+                    history[k].append(float(v))
+            else:
+                vl = run_val_epoch(model, val_loader, criterion, device)
             if scheduler:
                 scheduler.step()
-            lr_now = optimizer.param_groups[0]["lr"]
             epoch_bar.set_postfix(train=f"{tl:.4f}", val=f"{vl:.4f}", lr=f"{lr_now:.1e}")
             if PROGRESS:
                 PROGRESS.advance(1, f"{name} s{seed} ep{epoch}")
+
+        if args.history:
+            hist_dir = PROJECT_ROOT / "logs" / "history"
+            hist_dir.mkdir(parents=True, exist_ok=True)
+            with open(hist_dir / f"{ckpt_stem(name, args)}_seed{seed}.json", "w") as f:
+                json.dump(history, f)
 
         f1_macro, f1_per = evaluate(model, val_loader, device)
         scores.append(f1_macro)
@@ -396,7 +431,7 @@ def ckpt_stem(name: str, args) -> str:
     """Checkpoint file stem; recording-split runs get a _rec suffix so they
     never overwrite checkpoints trained on the old leaky per-clip split."""
     stem = name.replace("+", "_").replace(" ", "_") + args.tag
-    return stem + "_rec" if args.split == "recording" else stem
+    return stem + {"recording": "_rec", "all": "_all"}.get(args.split, "")
 
 
 # ── Main ───────────────────────────────────────────────────────────────────────
@@ -407,6 +442,8 @@ def main():
     parser.add_argument("--batch-size", type=int,   default=32)
     parser.add_argument("--lr",         type=float, default=1e-3)
     parser.add_argument("--seeds",      type=int,   default=5)
+    parser.add_argument("--first-seed", type=int,   default=0,
+                        help="train seeds first_seed … first_seed + seeds − 1 (add runs without retraining old ones)")
     parser.add_argument("--data-dir",   type=Path,  default=DEFAULT_TRAIN_ROOT)
     parser.add_argument("--only",       type=str,   default=None,
                         help="comma-separated substrings to filter configs by name")
@@ -417,9 +454,15 @@ def main():
     parser.add_argument("--eval-test", action="store_true",
                         help="after training, evaluate every saved seed on the test set "
                              "(implies --save-all-seeds) and report mean ± std")
-    parser.add_argument("--split",      choices=["recording", "clip"], default="recording",
+    parser.add_argument("--history", action="store_true",
+                        help="record per-epoch train/val loss and val macro/micro F1 (threshold 0.5) "
+                             "to logs/history/<ckpt>_seed<n>.json")
+    parser.add_argument("--history-thr", type=float, default=0.5,
+                        help="decision threshold for the per-epoch validation F1 in --history")
+    parser.add_argument("--split",      choices=["recording", "clip", "all"], default="recording",
                         help="recording: keep all excerpts of a recording on one side "
-                             "(no leakage); clip: old per-clip split")
+                             "(no leakage); clip: old per-clip split; all: train on every "
+                             "clip, no held-out validation (reported 'val' = training data)")
     args = parser.parse_args()
 
     device = get_device()
@@ -428,10 +471,15 @@ def main():
 
     train_root = find_training_root(args.data_dir)
     full_ds    = load_training_dataset(train_root)
-    train_paths, train_labels, val_paths, val_labels = train_val_split(
-        full_ds.wav_paths, full_ds.labels, seed=42,
-        by_recording=(args.split == "recording"),
-    )
+    if args.split == "all":
+        # every clip is used for training; the "val" loader then just reports training-set numbers
+        train_paths, train_labels = list(full_ds.wav_paths), list(full_ds.labels)
+        val_paths, val_labels = train_paths, train_labels
+    else:
+        train_paths, train_labels, val_paths, val_labels = train_val_split(
+            full_ds.wav_paths, full_ds.labels, seed=42,
+            by_recording=(args.split == "recording"),
+        )
     print(f"Split: {args.split}  Train: {len(train_paths)}  Val: {len(val_paths)}")
 
     configs = [
@@ -539,6 +587,34 @@ def main():
         dict(name="DeepMelMaxCNN+CosineLR",
              model_cls=DeepMelMaxCNN,
              cosine_lr=True),
+        # Ablation of the final model: each component switched off in turn
+        # (run with --epochs 100 --history --eval-test --only Abl_)
+        dict(name="Abl_Full",            # final model: log-axis timbre filters, max pool, Δ/Δ², mixtures
+             model_cls=DeepMelLogPonsMaxCNN, cosine_lr=True, use_polymix=True),
+        dict(name="Abl_NoMix",           # − synthetic mixtures
+             model_cls=DeepMelLogPonsMaxCNN, cosine_lr=True),
+        dict(name="Abl_MelPons",         # − log-frequency axis (timbre filters on the mel axis)
+             model_cls=DeepMelPonsMaxCNN, cosine_lr=True, use_polymix=True),
+        dict(name="Abl_NoPons",          # − musically motivated filters (3×3 only)
+             model_cls=DeepMelMaxCNN, cosine_lr=True, use_polymix=True),
+        dict(name="Abl_AvgPool",         # − max pooling in the last block (average instead)
+             model_cls=DeepMelLogPonsCNN, cosine_lr=True, use_polymix=True),
+        dict(name="Abl_NoDelta",         # − Δ and Δ² input channels
+             model_cls=DeepMelLogPonsMaxNoDeltaCNN, cosine_lr=True, use_polymix=True),
+        dict(name="Abl_Base",            # baseline: none of the above (3×3, average pool, no mixtures)
+             model_cls=DeepMelCNN, cosine_lr=True),
+        # Ablation around the average-pooling final model (Abl_AvgPool = log-axis timbre filters,
+        # average pool, Δ/Δ², mixtures); Abl_Full then serves as "max instead of average pooling"
+        dict(name="AblA_NoMix",          # − synthetic mixtures
+             model_cls=DeepMelLogPonsCNN, cosine_lr=True),
+        dict(name="AblA_MelPons",        # − log-frequency axis
+             model_cls=DeepMelPonsCNN, cosine_lr=True, use_polymix=True),
+        dict(name="AblA_NoPons",         # − musically motivated filters
+             model_cls=DeepMelCNN, cosine_lr=True, use_polymix=True),
+        dict(name="AblA_NoDelta",        # − Δ and Δ² input channels
+             model_cls=DeepMelLogPonsNoDeltaCNN, cosine_lr=True, use_polymix=True),
+        dict(name="AblA_NoOurs",         # − both own components: Pons filters on the mel axis, no mixtures
+             model_cls=DeepMelPonsCNN, cosine_lr=True),
         # Han architecture trained on 3-second windows (ablation)
         dict(name="Han2017CNN_3sec",
              model_cls=Han2017CNN),
@@ -611,12 +687,14 @@ def main():
                                               DeepMelFreqCNN, DeepMelPonsCNN,
                                               DeepMelLogPonsCNN, DeepMelHPSPonsCNN,
                                               DeepMelMultiLogPonsCNN, DeepMelLogPonsMaxCNN,
-                                              PonsMultiLayerCNN, LogPonsMultiLayerCNN]}
+                                              PonsMultiLayerCNN, LogPonsMultiLayerCNN,
+                                              DeepMelPonsMaxCNN, DeepMelLogPonsMaxNoDeltaCNN,
+                                              DeepMelLogPonsNoDeltaCNN]}
     val_ds_full   = IRMASDataset(val_paths, val_labels)
     val_loader_thr = DataLoader(val_ds_full, batch_size=args.batch_size,
                                 shuffle=False, num_workers=0)
     ckpt_dir = PROJECT_ROOT / "checkpoints"
-    for name in all_results:
+    for name in all_results if args.split != "all" else []:   # no held-out set to tune on
         ckpt_path  = ckpt_dir / f"{ckpt_stem(name, args)}_best.pt"
         if not ckpt_path.exists():
             continue
@@ -651,7 +729,7 @@ def eval_seeds_on_test(all_results, args, device):
     for name in all_results:
         macro = {t: [] for t in thresholds}
         micro = {t: [] for t in thresholds}
-        for seed in range(args.seeds):
+        for seed in range(args.first_seed, args.first_seed + args.seeds):
             stem = f"{ckpt_stem(name, args)}_seed{seed}"
             PROGRESS.advance(0, f"test {name} s{seed}")
             (SCORE_DIR / f"{stem}.npy").unlink(missing_ok=True)   # weights were just retrained

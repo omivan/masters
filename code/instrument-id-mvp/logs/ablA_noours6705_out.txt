@@ -1,0 +1,38 @@
+﻿Device: cuda
+Split: all  Train: 6705  Val: 6705
+Running 1 config(s): ['AblA_NoOurs']
+
+=== AblA_NoOurs (1 seeds × 100 epochs) ===
+    [CosineLR]
+    params: 655,659
+  [AblA_NoOurs seed 0] F1-macro: 0.9988
+  [AblA_NoOurs] saved best (seed 0, F1=0.9988) -> AblA_NoOurs_6705_all_best.pt
+
+─── Final comparison ───
+AblA_NoOurs                          0.9988 ± 0.0000  ['0.9988']
+
+  Best: AblA_NoOurs
+
+Per-class F1 (mean over 1 seeds):
+  Class     AblA_NoOurs
+  -----------------------
+  cel            1.000 
+  cla            1.000 
+  flu            1.000 
+  gac            0.993 
+  gel            0.994 
+  org            1.000 
+  pia            1.000 
+  sax            1.000 
+  tru            1.000 
+  vio            1.000 
+  voi            1.000 
+
+─── Threshold tuning on val set ───
+
+─── Test set, every seed (1 seeds, S2 sliding window) ───
+
+  AblA_NoOurs
+    thr 0.3:  macro 0.5191 ± 0.0000  [0.519]   micro 0.6099 ± 0.0000
+    thr 0.4:  macro 0.5236 ± 0.0000  [0.524]   micro 0.6084 ± 0.0000
+    thr 0.5:  macro 0.5220 ± 0.0000  [0.522]   micro 0.6046 ± 0.0000

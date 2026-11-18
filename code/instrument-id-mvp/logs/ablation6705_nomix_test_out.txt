@@ -1,0 +1,1 @@
+﻿Abl_NoMix_6705_all_seed0                       thr 0.50: macro=0.5188 micro=0.6097

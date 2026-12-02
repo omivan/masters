@@ -1,0 +1,126 @@
+{
+ "piece": "mozart",
+ "hop_s": 0.25541950113378686,
+ "thr": 0.35,
+ "min_frac": 0.5,
+ "instruments": {
+  "cla": {
+   "auc": NaN,
+   "precision": 1.0,
+   "recall": 0.2916666666666667,
+   "f1": 0.45161290322580644,
+   "active_share": 1.0,
+   "mean_abs_boundary_err": NaN,
+   "within_1s": NaN,
+   "within_1.5s": NaN,
+   "gt_segments": [
+    [
+     1.44,
+     32.55
+    ]
+   ],
+   "pred_segments": [
+    [
+     1.76,
+     4.83
+    ],
+    [
+     11.73,
+     12.75
+    ],
+    [
+     19.39,
+     22.45
+    ],
+    [
+     28.33,
+     29.09
+    ]
+   ],
+   "boundaries": {
+    "onset": {
+     "gt": [],
+     "err": []
+    },
+    "offset": {
+     "gt": [],
+     "err": []
+    }
+   }
+  },
+  "pia": {
+   "auc": NaN,
+   "precision": 1.0,
+   "recall": 0.06666666666666667,
+   "f1": 0.125,
+   "active_share": 1.0,
+   "mean_abs_boundary_err": NaN,
+   "within_1s": NaN,
+   "within_1.5s": NaN,
+   "gt_segments": [
+    [
+     1.51,
+     32.48
+    ]
+   ],
+   "pred_segments": [
+    [
+     5.6,
+     6.11
+    ],
+    [
+     7.38,
+     8.41
+    ]
+   ],
+   "boundaries": {
+    "onset": {
+     "gt": [],
+     "err": []
+    },
+    "offset": {
+     "gt": [],
+     "err": []
+    }
+   }
+  }
+ },
+ "absent": {
+  "cel": {
+   "max_prob": 0.7586842775344849,
+   "share_above_thr": 0.19166666666666668
+  },
+  "flu": {
+   "max_prob": 0.39897602796554565,
+   "share_above_thr": 0.025
+  },
+  "gac": {
+   "max_prob": 0.027095699682831764,
+   "share_above_thr": 0.0
+  },
+  "gel": {
+   "max_prob": 0.023971572518348694,
+   "share_above_thr": 0.0
+  },
+  "org": {
+   "max_prob": 1.95108095795149e-05,
+   "share_above_thr": 0.0
+  },
+  "sax": {
+   "max_prob": 0.6271677613258362,
+   "share_above_thr": 0.06666666666666667
+  },
+  "tru": {
+   "max_prob": 0.007594612427055836,
+   "share_above_thr": 0.0
+  },
+  "vio": {
+   "max_prob": 0.689256489276886,
+   "share_above_thr": 0.08333333333333333
+  },
+  "voi": {
+   "max_prob": 0.00033635026193223894,
+   "share_above_thr": 0.0
+  }
+ }
+}

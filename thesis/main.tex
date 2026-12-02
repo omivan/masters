@@ -1,4 +1,5 @@
 % !TeX encoding = utf8
+% Збірка: xelatex -output-directory=output main.tex (тричі)
 
 \documentclass{thesis}
 
@@ -17,24 +18,17 @@
 % Створюємо титульну сторінку
 \input{a00_title}
 
-% Створюємо завдання
+% Створюємо декларацію про доброчесність і завдання
 \input{a01_specification}
-
-\setlength{\belowdisplayskip}{21pt}
-\setlength{\abovedisplayskip}{21pt}
-\setlength{\belowdisplayshortskip}{21pt}
-\setlength{\abovedisplayshortskip}{21pt}
 
 % Створюємо реферат
 \input{Chapters/a1_abstract}
 
 % Створюємо зміст
-% \pagenumbering{gobble}
 \tableofcontents
 \cleardoublepage
-% \pagenumbering{arabic}
 
-% Створюємо перелік умовних позначень, скорочень і термінів
+% Створюємо перелік умовних позначень, символів, скорочень і термінів
 \shortings
 \input{Chapters/a2_shortings}
 
@@ -51,14 +45,11 @@
 \conclusions
 \input{Chapters/w1_conclusions}
 
+% Список використаних джерел
 \input{Chapters/w2_bibliography}
 
-% Створюємо додатки (дивись у файли додатків для пояснень)
-% Якщо ви маєте меншу або більшу кількість додатків, модифікуйте ці рядки у відповідний спосіб
-% Якщо ви не маєте додатків, просто закоментуйте ці рядки:
+% Додатки: A — лістинги програм, Б — слайди презентації
+\input{Chapters/z1_appendix_A}
+\input{Chapters/z2_appendix_B}
 
-% \input{Chapters/z1_appendix_A}
-% \input{Chapters/z2_appendix_B}
-
-% Нарешті
 \end{document}

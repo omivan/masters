@@ -1,38 +1,27 @@
-%!TEX root = ../thesis.tex
+%!TEX root = ../main.tex
 \append{Лістинги програм}
 \label{appendix:A}
 
-\lstinputlisting[%
-    % firstline = 1,
-    % lastline  = 30,
-    style       = {dstustyle}, 
-    caption     = {main.py}
-]{Code/main.py}
+У додатку наведено ключові фрагменти програмної реалізації моделі
+(розділ~\ref{chap:math}): обчислення мел-спектрограми, перший шар моделі
+з тембральними фільтрами на логарифмічній частотній осі та формування
+синтетичних сумішей. Допоміжний код, що не використовується в остаточній
+моделі, опущено; коментарі в коді наведено англійською мовою. Файл
+features.py містить обчислення мел-спектрограми, файл first\_layer.py
+містить перший шар моделі, файл mixing.py містить формування синтетичних
+сумішей.
 
 \lstinputlisting[%
-    % firstline = 1,
-    % lastline  = 30,
-    style       = {dstustyle}, 
-    caption     = {lc0\_engine.py}
-]{Code/lc_engine.py}
+    style       = {dstustyle},
+    caption     = {features.py}
+]{Code/features.py}
 
 \lstinputlisting[%
-    % firstline = 1,
-    % lastline  = 30,
-    style       = {dstustyle}, 
-    caption     = {tfprocess.py}
-]{Code/tfprocess.py}
+    style       = {dstustyle},
+    caption     = {first\_layer.py}
+]{Code/first_layer.py}
 
 \lstinputlisting[%
-    % firstline = 1,
-    % lastline  = 30,
-    style       = {dstustyle}, 
-    caption     = {train.py}
-]{Code/train.py}
-
-\lstinputlisting[%
-    % firstline = 1,
-    % lastline  = 30,
-    style       = {dstustyle}, 
-    caption     = {test\_on\_csv.py}
-]{Code/test_on_csv.py}
+    style       = {dstustyle},
+    caption     = {mixing.py}
+]{Code/mixing.py}

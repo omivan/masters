@@ -89,7 +89,7 @@ cd thesis && make    # або xelatex main.tex → output/main.pdf
 ```
 
 Розділи: `a3_introduction` (вступ: мета/об'єкт/предмет/методи з ФПЗ), `c1` огляд існуючих рішень, `c2` математичне забезпечення, `c3` програмне забезпечення (загально), `c4` валідація (дані, методика, метрики, результати, абляції). Кожен розділ закінчується «Висновки до розділу».
-Бібліографія — ручний `thebibliography` у `Chapters/w2_bibliography.tex`, впорядкований за першою появою `\cite` (не `thesis.bib`). Ще не оновлені: `a1_abstract` (стара версія про CNN+BiLSTM), `w1_conclusions`.
+Бібліографія — ручний `thebibliography` у `Chapters/w2_bibliography.tex`, впорядкований за першою появою `\cite` (не `thesis.bib`); після додавання посилань запускати `practice_report/reorder_bib.py`. Рисунки дисертації — `thesis/Images/results/` (Times New Roman: `make_figures.py` → `plots/final`, `FIG_FONT="Times New Roman" FIG_OUT=... make_slide_figs.py`); для слайдів — Arial-версії (`FIG_FONT=Arial FIG_SLIDES=1 FIG_OUT=plots/slides`).
 Збірка: `xelatex -output-directory=output main.tex` двічі (TikZ потребує `positioning`, підключено в `01_packages.tex`).
 У тексті дисертації, ФПЗ і матриці **не використовувати внутрішні назви моделей** (DeepMel…, LogPons, PolyMix) і уникати англіцизмів.
 

@@ -1,162 +1,159 @@
 %!TEX root = ../main.tex
-\renewcommand{\abstractUkr}{\chapter*{РЕФЕРАТ}\thispagestyle{empty}\renewcommand{\arraystretch}{1.5}\setfontsize{14}}
-\renewcommand{\abstractEng}{\chapter*{ABSTRACT}\thispagestyle{empty}\renewcommand{\arraystretch}{1.5}\setfontsize{14}}
-
 
 \abstractUkr
 
-Магістерську дисертацію виконано на \pageref{LastPage} аркушах, вона містить перелік посилань на використані джерела з 48 найменувань. У роботі наведено 1 рисунок та 13 таблиць.
+% Обсяг магістерської дисертації (БЕЗ додатків), кількість рисунків, таблиць, додатків і
+% бібліографічних найменувань за «Списком використаних джерел»
 
-\textbf{Актуальність теми.}
-Цифрові музичні колекції містять мільйони записів, для більшості з яких
-відсутній опис інструментального складу, потрібний для каталогізації,
-пошуку та рекомендацій. Ручне анотування потребує значних витрат часу,
-тому актуальним є автоматичне розпізнавання музичних інструментів у
-звукових записах. Найскладнішим є випадок багатоінструментних записів,
-де кілька інструментів звучать одночасно, а кожному запису може
-відповідати довільна підмножина інструментів. Існуючі згорткові моделі
-здебільшого використовують архітектури загального призначення,
-навчаються на записах з одним інструментом, а методики їх оцінювання
-описані неповно.
+Дисертацію виконано на \pageref{BibEnd} аркушах, вона містить 2 додатки та перелік посилань на використані джерела з 58 найменувань. У роботі наведено 23 рисунки та 15 таблиць.
 
-\textbf{Мета і задачі дослідження.}
-Метою роботи є підвищення точності розпізнавання музичних інструментів
-у багатоінструментних звукових записах шляхом розроблення моделі
-згорткової нейронної мережі з музично обґрунтованими фільтрами та методу
-її навчання на синтетичних сумішах записів.
+Актуальність теми. Музичні колекції та архіви містять мільйони записів без
+опису інструментального складу, потрібного для каталогізації та пошуку, а
+ручне анотування потребує значних витрат часу. Найскладнішими є
+багатоінструментні записи. Відомі згорткові моделі навчаються на фрагментах з
+одним інструментом, а їхні тембральні фільтри задаються на мел-шкалі, де
+той самий фільтр охоплює різні музичні інтервали на різних частотах.
 
-Для досягнення мети розв'язано такі задачі:
+Зв'язок дослідження з науковими програмами, планами, темами. Дисертаційна робота виконувалась згідно з
+планом науково-дослідних робіт кафедри прикладної математики Національного технічного університету України
+\quotes{Київський політехнічний інститут імені Ігоря Сікорського}.
 
-а) проаналізовано існуючі методи автоматичного розпізнавання музичних
-інструментів, набори даних і методики оцінювання;
+Мета і задачі дослідження. Метою роботи є підвищення точності
+розпізнавання музичних інструментів у багатоінструментних звукових записах.
 
-б) формалізовано задачу багатоміткового розпізнавання інструментів і
-розроблено математичну модель розпізнавання;
+Для досягнення вказаної мети було розв'язано такі задачі:
+\begin{itemize}
+    \item проаналізовано існуючі рішення задачі розпізнавання музичних
+    інструментів, набори даних і методики оцінювання;
+    \item розроблено математичне забезпечення моделі: тембральні фільтри на
+    логарифмічній частотній осі, метод навчання на синтетичних
+    багатоінструментних сумішах, процедуру вибору порогу рішення без
+    використання тестових даних;
+    \item розроблено програмне забезпечення для навчання й оцінювання
+    моделей та вебзастосунок для розпізнавання інструментів у записах;
+    \item проведено експериментальну перевірку на наборі даних IRMAS і
+    порівняння з існуючими рішеннями в однакових умовах.
+\end{itemize}
 
-в) розроблено програмне забезпечення для підготовки даних, навчання,
-розпізнавання та оцінювання моделей;
+Об'єкт дослідження. Процес автоматичного розпізнавання музичних
+інструментів у багатоінструментних звукових записах на основі згорткових
+нейронних мереж.
 
-г) розроблено відтворювану методику оцінювання та проведено валідацію
-розробленої моделі на стандартизованому наборі даних з порівнянням з
-існуючими рішеннями.
+Предмет дослідження. Моделі та методи побудови згорткових нейронних мереж
+для розпізнавання музичних інструментів, що враховують тембральну та часову
+будову звуку.
 
-\textbf{Об'єктом дослідження} є процес автоматичного розпізнавання
-музичних інструментів у багатоінструментних звукових записах на основі
-згорткових нейронних мереж.
+Методи дослідження. Цифрова обробка звукових сигналів (перетворення Фур'є,
+мел-спектральний аналіз) для представлення записів; навчання згорткових
+нейронних мереж; синтез багатоінструментних сумішей для розширення даних;
+порівняльний експеримент на наборі IRMAS з оцінюванням за F1-мірою та
+бутстреп-інтервалами.
 
-\textbf{Предметом дослідження} є моделі та методи побудови згорткових
-нейронних мереж для розпізнавання музичних інструментів, що враховують
-тембральну та часову будову звуку.
+Наукова новизна одержаних результатів складається з таких положень:
+\begin{itemize}
+    \item удосконалено архітектуру згорткової нейронної мережі з музично
+    обґрунтованими фільтрами, яка відрізняється від існуючих тим, що
+    тембральні фільтри застосовуються на логарифмічній частотній осі і
+    охоплюють однаковий музичний інтервал на будь-якій висоті ноти, що дало
+    можливість підвищити якість без збільшення кількості параметрів;
+    \item запропоновано метод навчання на синтетичних сумішах, який
+    відрізняється від методу змішування прикладів додаванням звуків у
+    лінійній потужності та об'єднанням міток, що дало можливість наблизити
+    умови навчання до умов застосування; разом обидві складові статистично
+    значуще підвищують F1-міру на 0,022.
+\end{itemize}
 
-\textbf{Методи дослідження.}
-Методи цифрової обробки звукових сигналів (коротковіконне перетворення
-Фур'є, мел-спектральний аналіз), методи навчання згорткових нейронних
-мереж, синтез багатоінструментних сумішей для розширення навчальних даних
-та порівняльний експериментальний аналіз моделей на стандартизованому
-наборі даних IRMAS з оцінюванням якості за макро- та мікроусередненою
-F1-мірою.
+Практичне значення одержаних результатів. Модель (656 тис. параметрів)
+досягає на наборі IRMAS макроусередненої F1-міри $0{,}540 \pm 0{,}012$ і
+мікроусередненої $0{,}633 \pm 0{,}007$, що перевищує опубліковані результати
+відомих моделей ($0{,}503$ і $0{,}516$). Розроблений вебзастосунок може
+використовуватися для каталогізації та пошуку музики й опису архівів
+звукозаписів.
 
-\textbf{Наукова новизна.}
-Показано, що на мел-шкалі одна октава займає від 3 до 28 частотних смуг
-залежно від висоти, тому вертикальні (тембральні) фільтри сталої висоти
-охоплюють різні музичні інтервали; запропоновано виконувати такі фільтри
-на логарифмічній частотній осі, де кожен із них охоплює сталий музичний
-інтервал. Встановлено, що явне гармонічне представлення покращує
-розпізнавання при навчанні на записах з одним інструментом, але погіршує
-його при навчанні на синтетичних багатоінструментних сумішах.
+Апробація результатів дисертації. Результати представлено на
+науково-практичній конференції \quotes{Прикладна математика та комп'ютинг}
+ПМК-2026 (Київ, 2026).
 
-\textbf{Практичне значення.}
-Розроблено програмне забезпечення для автоматичного розпізнавання
-музичних інструментів. Розроблена модель на наборі даних IRMAS
-досягає макроусередненої F1-міри $0{,}524 \pm 0{,}004$ та мікроусередненої
-$0{,}614 \pm 0{,}004$ (середнє за п'ятьма запусками), що перевищує
-опубліковані результати відомих згорткових моделей ($0{,}503$ та
-$0{,}516$) за 656 тис. параметрів. Результати можуть бути використані для
-автоматичної каталогізації та пошуку в музичних колекціях.
+Публікації. Лось В.~М., Омельченко І.~Ю. Модель розпізнавання музичних
+інструментів у багатоінструментних звукових записах // Прикладна математика та комп'ютинг (ПМК-2026). Київ: Просвіта, 2026.
 
-\textbf{Ключові слова:}
-розпізнавання музичних інструментів, багатоміткова класифікація,
-згорткові нейронні мережі, тембр, мел-спектрограма, логарифмічна
-частотна вісь, синтетичні суміші, F1-міра, IRMAS, музичний
-інформаційний пошук.
+\textbf{Ключові слова:} РОЗПІЗНАВАННЯ МУЗИЧНИХ ІНСТРУМЕНТІВ, БАГАТОМІТКОВА
+КЛАСИФІКАЦІЯ, ЗГОРТКОВІ НЕЙРОННІ МЕРЕЖІ, ТЕМБР, МЕЛ-СПЕКТРОГРАМА,
+ЛОГАРИФМІЧНА ЧАСТОТНА ВІСЬ, СИНТЕТИЧНІ СУМІШІ, F1-МІРА, IRMAS.
 
 \abstractEng
 
-The master's thesis comprises \pageref{LastPage} pages and includes a list of 48 references. The work contains 1 figure and 13 tables.
+The master's thesis comprises \pageref{BibEnd} pages and contains 2 appendices and a list of 58 references. The work contains 23 figures and 15 tables.
 
-\textbf{Relevance.}
-Digital music collections contain millions of recordings, most of which
-lack a description of their instrumentation, which is needed for
-cataloguing, search, and recommendation. Manual annotation is
-time-consuming, so automatic recognition of musical instruments in audio
-recordings is a relevant problem. The most difficult case is
-multi-instrument recordings, where several instruments sound
-simultaneously and each recording may correspond to an arbitrary subset
-of instruments. Existing convolutional models mostly rely on
-general-purpose architectures, are trained on single-instrument
-excerpts, and their evaluation protocols are often incompletely
-described.
+Relevance. Music archives contain millions of recordings without a
+description of their instrumentation, and manual annotation is
+time-consuming. Known convolutional models are trained on single-instrument
+excerpts, and their timbre filters cover different musical intervals at
+different frequencies of the mel scale.
 
-\textbf{Purpose and objectives.}
-The aim of the work is to improve the accuracy of musical instrument
-recognition in multi-instrument audio recordings by developing a
-convolutional neural network model with musically motivated filters and
-a method for training it on synthetic mixtures of recordings.
+Connection with research programmes. The thesis was carried out according
+to the research plan of the Department of Applied Mathematics of the
+National Technical University of Ukraine \quotes{Igor Sikorsky Kyiv
+Polytechnic Institute}.
+
+Purpose and objectives. The aim of the work is to improve the accuracy of
+musical instrument recognition in multi-instrument audio recordings.
 
 To achieve this goal, the following tasks were solved:
+\begin{itemize}
+    \item existing solutions for musical instrument recognition, datasets,
+    and evaluation protocols were analysed;
+    \item the mathematical support of the model was developed: timbre
+    filters on a logarithmic frequency axis, a method of training on
+    synthetic multi-instrument mixtures, and a procedure for choosing the
+    decision threshold without test data;
+    \item software for training and evaluating models and a web application
+    for recognising instruments in recordings were developed;
+    \item the model was evaluated on the IRMAS dataset and compared with
+    existing solutions under identical conditions.
+\end{itemize}
 
-a) existing methods of automatic musical instrument recognition,
-datasets, and evaluation protocols were analysed;
+Object of research. The process of automatic recognition of musical
+instruments in multi-instrument audio recordings based on convolutional
+neural networks.
 
-b) the multi-label instrument recognition problem was formalised and a
-mathematical model of the method was developed;
+Subject of research. Models and methods of building convolutional neural
+networks for musical instrument recognition that take into account the
+timbral and temporal structure of sound.
 
-c) software for data preparation, training, recognition, and evaluation
-of models was developed;
+Research methods. Mel spectral analysis, training of convolutional neural
+networks, synthesis of multi-instrument mixtures, comparative experiments
+on IRMAS with F1-score and bootstrap confidence intervals.
 
-d) a reproducible evaluation protocol was developed and the proposed
-model was validated on a standard dataset and compared with known
-solutions.
+Scientific novelty of the obtained results consists of the following:
+\begin{itemize}
+    \item the architecture of a convolutional neural network with musically
+    motivated filters is improved: unlike existing models, its timbre
+    filters operate on a logarithmic frequency axis and cover the same
+    musical interval at any pitch, which improved accuracy without adding
+    parameters;
+    \item a method of training on synthetic mixtures is proposed: unlike
+    mixup, sounds are added in linear power and labels are combined by
+    union, which brings training conditions closer to the conditions of use;
+    together the two components significantly improve the F1-score by 0.022.
+\end{itemize}
 
-\textbf{Object of research} is the process of automatic recognition of
-musical instruments in multi-instrument audio recordings based on
-convolutional neural networks.
+Practical value of the obtained results. The model (656 thousand
+parameters) achieves a macro-averaged F1-score of $0.540 \pm 0.012$ on
+IRMAS, exceeding the published results of known models ($0.503$ and
+$0.516$). The web application can be used for cataloguing music.
 
-\textbf{Subject of research} is models and methods of building
-convolutional neural networks for musical instrument recognition that
-take into account the timbral and temporal structure of sound.
+Approbation of the results. The results were presented at the scientific
+and practical conference \quotes{Applied Mathematics and Computing}
+PMK-2026 (Kyiv, 2026).
 
-\textbf{Research methods.}
-Digital audio signal processing (short-time Fourier transform, mel
-spectral analysis), training of convolutional neural networks, synthesis
-of multi-instrument mixtures for training data augmentation, and
-comparative experimental analysis of models on the standard IRMAS
-dataset using macro- and micro-averaged F1-score.
+Publications. Los V.~M., Omelchenko I.~Yu. A model for musical instrument
+recognition in multi-instrument audio recordings // PMK-2026. Kyiv: Prosvita, 2026.
 
-\textbf{Scientific novelty.}
-It is shown that on the mel scale one octave spans from 3 to 28
-frequency bands depending on pitch, so vertical (timbral) filters of
-fixed height cover different musical intervals; it is proposed to apply
-such filters on a logarithmic frequency axis, where each of them covers
-a constant musical interval. It is established that an explicit harmonic
-representation improves recognition when training on single-instrument
-recordings but degrades it when training on synthetic multi-instrument
-mixtures.
+\textbf{Keywords:} MUSICAL INSTRUMENT RECOGNITION, MULTI-LABEL
+CLASSIFICATION, CONVOLUTIONAL NEURAL NETWORKS, TIMBRE, MEL SPECTROGRAM,
+LOGARITHMIC FREQUENCY AXIS, SYNTHETIC MIXTURES, F1-SCORE, IRMAS.
 
-\textbf{Practical value.}
-Software for automatic musical instrument recognition has been
-developed. On the IRMAS dataset the proposed model achieves a
-macro-averaged F1-score of $0.524 \pm 0.004$ and a micro-averaged
-F1-score of $0.614 \pm 0.004$ (mean over five runs), exceeding the
-published results of known convolutional models ($0.503$ and $0.516$)
-with 656 thousand parameters. The results can be used for automatic
-cataloguing and search in music collections.
-
-\textbf{Keywords:}
-musical instrument recognition, multi-label classification,
-convolutional neural networks, timbre, mel spectrogram, logarithmic
-frequency axis, synthetic mixtures, F1-score, IRMAS, music information
-retrieval.
+% Не прибирайте даний рядок
 \clearpage
-
 \pagestyle{plain}

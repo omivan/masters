@@ -1,0 +1,114 @@
+{
+ "piece": "lussier",
+ "hop_s": 0.25541950113378686,
+ "thr": 0.35,
+ "min_frac": 0.5,
+ "instruments": {
+  "pia": {
+   "auc": NaN,
+   "precision": 1.0,
+   "recall": 0.3559322033898305,
+   "f1": 0.525,
+   "active_share": 1.0,
+   "mean_abs_boundary_err": NaN,
+   "within_1s": NaN,
+   "within_1.5s": NaN,
+   "gt_segments": [
+    [
+     1.02,
+     17.23
+    ]
+   ],
+   "pred_segments": [
+    [
+     9.68,
+     14.79
+    ]
+   ],
+   "boundaries": {
+    "onset": {
+     "gt": [],
+     "err": []
+    },
+    "offset": {
+     "gt": [],
+     "err": []
+    }
+   }
+  },
+  "tru": {
+   "auc": NaN,
+   "precision": 1.0,
+   "recall": 0.22033898305084745,
+   "f1": 0.3611111111111111,
+   "active_share": 1.0,
+   "mean_abs_boundary_err": NaN,
+   "within_1s": NaN,
+   "within_1.5s": NaN,
+   "gt_segments": [
+    [
+     1.04,
+     16.9
+    ]
+   ],
+   "pred_segments": [
+    [
+     5.34,
+     8.15
+    ],
+    [
+     12.75,
+     14.28
+    ]
+   ],
+   "boundaries": {
+    "onset": {
+     "gt": [],
+     "err": []
+    },
+    "offset": {
+     "gt": [],
+     "err": []
+    }
+   }
+  }
+ },
+ "absent": {
+  "cel": {
+   "max_prob": 0.0018042204901576042,
+   "share_above_thr": 0.0
+  },
+  "cla": {
+   "max_prob": 0.7797366380691528,
+   "share_above_thr": 0.11864406779661017
+  },
+  "flu": {
+   "max_prob": 0.1598956286907196,
+   "share_above_thr": 0.0
+  },
+  "gac": {
+   "max_prob": 0.012227839790284634,
+   "share_above_thr": 0.0
+  },
+  "gel": {
+   "max_prob": 0.0018929175566881895,
+   "share_above_thr": 0.0
+  },
+  "org": {
+   "max_prob": 0.00011324218939989805,
+   "share_above_thr": 0.0
+  },
+  "sax": {
+   "max_prob": 0.5077477693557739,
+   "share_above_thr": 0.06779661016949153
+  },
+  "vio": {
+   "max_prob": 0.004226519726216793,
+   "share_above_thr": 0.0
+  },
+  "voi": {
+   "max_prob": 0.0009538118029013276,
+   "share_above_thr": 0.0
+  }
+ }
+}

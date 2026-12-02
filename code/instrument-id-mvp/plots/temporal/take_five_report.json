@@ -1,0 +1,134 @@
+{
+ "piece": "take_five",
+ "hop_s": 0.25541950113378686,
+ "thr": 0.35,
+ "min_frac": 0.5,
+ "instruments": {
+  "pia": {
+   "auc": 0.40775014459224984,
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0,
+   "active_share": 0.8364779874213837,
+   "mean_abs_boundary_err": 17.32,
+   "within_1s": 0.5,
+   "within_1.5s": 0.5,
+   "gt_segments": [
+    [
+     7.31,
+     41.26
+    ]
+   ],
+   "pred_segments": [
+    [
+     41.35,
+     41.87
+    ]
+   ],
+   "boundaries": {
+    "onset": {
+     "gt": [
+      7.31
+     ],
+     "err": [
+      34.04
+     ]
+    },
+    "offset": {
+     "gt": [
+      41.26
+     ],
+     "err": [
+      0.6
+     ]
+    }
+   }
+  },
+  "sax": {
+   "auc": 0.9758377425044091,
+   "precision": 0.9855072463768116,
+   "recall": 0.6476190476190476,
+   "f1": 0.7816091954022989,
+   "active_share": 0.660377358490566,
+   "mean_abs_boundary_err": 0.87,
+   "within_1s": 0.5,
+   "within_1.5s": 0.5,
+   "gt_segments": [
+    [
+     13.33,
+     40.22
+    ]
+   ],
+   "pred_segments": [
+    [
+     13.26,
+     25.26
+    ],
+    [
+     29.09,
+     33.18
+    ],
+    [
+     35.48,
+     38.55
+    ]
+   ],
+   "boundaries": {
+    "onset": {
+     "gt": [
+      13.33
+     ],
+     "err": [
+      0.07
+     ]
+    },
+    "offset": {
+     "gt": [
+      40.22
+     ],
+     "err": [
+      1.67
+     ]
+    }
+   }
+  }
+ },
+ "absent": {
+  "cel": {
+   "max_prob": 0.002465441357344389,
+   "share_above_thr": 0.0
+  },
+  "cla": {
+   "max_prob": 0.11296403408050537,
+   "share_above_thr": 0.0
+  },
+  "flu": {
+   "max_prob": 0.7807209491729736,
+   "share_above_thr": 0.06289308176100629
+  },
+  "gac": {
+   "max_prob": 0.37111696600914,
+   "share_above_thr": 0.006289308176100629
+  },
+  "gel": {
+   "max_prob": 0.19171753525733948,
+   "share_above_thr": 0.0
+  },
+  "org": {
+   "max_prob": 0.9943925738334656,
+   "share_above_thr": 0.14465408805031446
+  },
+  "tru": {
+   "max_prob": 0.005817420780658722,
+   "share_above_thr": 0.0
+  },
+  "vio": {
+   "max_prob": 0.1119849905371666,
+   "share_above_thr": 0.0
+  },
+  "voi": {
+   "max_prob": 0.12573981285095215,
+   "share_above_thr": 0.0
+  }
+ }
+}

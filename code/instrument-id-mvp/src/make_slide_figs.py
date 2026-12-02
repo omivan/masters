@@ -11,6 +11,7 @@ Usage:
 """
 
 import argparse
+import os
 import sys
 from pathlib import Path
 
@@ -29,10 +30,10 @@ from features import HOP_LENGTH, N_FFT, N_MELS, SAMPLE_RATE, TIME_FRAMES, _mel_t
 
 ROOT = Path(__file__).parent.parent
 TRAIN = ROOT / "data" / "IRMAS" / "training" / "IRMAS-TrainingData"
-OUT = ROOT.parent.parent / "thesis" / "Presentation" / "Images" / "pmk"
+OUT = Path(os.environ["FIG_OUT"]) if os.environ.get("FIG_OUT") else ROOT.parent.parent / "thesis" / "Presentation" / "Images" / "pmk"
 DEFAULT_CLIP = TRAIN / "flu" / "008__[flu][nod][cla]0393__1.wav"
 
-plt.rcParams.update({"font.family": "Arial", "font.size": 11, "axes.titlesize": 12,
+plt.rcParams.update({"font.family": os.environ.get("FIG_FONT", "Arial"), "font.size": 11, "axes.titlesize": 12,
                      "axes.formatter.use_mathtext": False})
 comma = FuncFormatter(lambda v, _: f"{v:g}".replace(".", ","))
 

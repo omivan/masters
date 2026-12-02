@@ -1,0 +1,131 @@
+[
+ {
+  "piece": "01_Jupiter_vn_vc",
+  "duration": 62.6625850340136,
+  "instruments": {
+   "vio": {
+    "auc": 0.9940828402366864,
+    "precision": 1.0,
+    "recall": 0.8823529411764706,
+    "f1": 0.9375,
+    "active_share": 0.9444444444444444,
+    "mean_abs_boundary_err": 0.84,
+    "n_boundaries": 1
+   },
+   "cel": {
+    "auc": 0.8678739101274312,
+    "precision": 1.0,
+    "recall": 0.28169014084507044,
+    "f1": 0.43956043956043955,
+    "active_share": 0.9102564102564102,
+    "mean_abs_boundary_err": 1.0,
+    "n_boundaries": 1
+   }
+  },
+  "absent": {
+   "cla": {
+    "max_prob": 0.0018686307594180107,
+    "share_above_thr": 0.0
+   },
+   "flu": {
+    "max_prob": 0.1855517476797104,
+    "share_above_thr": 0.0
+   },
+   "gac": {
+    "max_prob": 0.18820838630199432,
+    "share_above_thr": 0.0
+   },
+   "gel": {
+    "max_prob": 0.0930144190788269,
+    "share_above_thr": 0.0
+   },
+   "org": {
+    "max_prob": 3.963951166952029e-05,
+    "share_above_thr": 0.0
+   },
+   "pia": {
+    "max_prob": 0.37175384163856506,
+    "share_above_thr": 0.004273504273504274
+   },
+   "sax": {
+    "max_prob": 0.2179582118988037,
+    "share_above_thr": 0.0
+   },
+   "tru": {
+    "max_prob": 0.6906444430351257,
+    "share_above_thr": 0.06837606837606838
+   },
+   "voi": {
+    "max_prob": 0.00019420954049564898,
+    "share_above_thr": 0.0
+   }
+  }
+ },
+ {
+  "piece": "17_Nocturne_vn_fl_cl",
+  "duration": 95.6288888888889,
+  "instruments": {
+   "vio": {
+    "auc": 0.9903682719546743,
+    "precision": 1.0,
+    "recall": 0.886685552407932,
+    "f1": 0.93993993993994,
+    "active_share": 0.9724517906336089,
+    "mean_abs_boundary_err": 0.5433333333333333,
+    "n_boundaries": 3
+   },
+   "flu": {
+    "auc": 0.6725337699549734,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "active_share": 0.9614325068870524,
+    "mean_abs_boundary_err": Infinity,
+    "n_boundaries": 5
+   },
+   "cla": {
+    "auc": 0.77085346215781,
+    "precision": 1.0,
+    "recall": 0.04057971014492753,
+    "f1": 0.07799442896935933,
+    "active_share": 0.9504132231404959,
+    "mean_abs_boundary_err": 21.785,
+    "n_boundaries": 4
+   }
+  },
+  "absent": {
+   "cel": {
+    "max_prob": 0.3958086669445038,
+    "share_above_thr": 0.0027548209366391185
+   },
+   "gac": {
+    "max_prob": 0.03039812669157982,
+    "share_above_thr": 0.0
+   },
+   "gel": {
+    "max_prob": 0.00943169929087162,
+    "share_above_thr": 0.0
+   },
+   "org": {
+    "max_prob": 0.003935987129807472,
+    "share_above_thr": 0.0
+   },
+   "pia": {
+    "max_prob": 0.07695272564888,
+    "share_above_thr": 0.0
+   },
+   "sax": {
+    "max_prob": 0.8906393051147461,
+    "share_above_thr": 0.1046831955922865
+   },
+   "tru": {
+    "max_prob": 0.29481157660484314,
+    "share_above_thr": 0.0
+   },
+   "voi": {
+    "max_prob": 0.00030930887442082167,
+    "share_above_thr": 0.0
+   }
+  }
+ }
+]

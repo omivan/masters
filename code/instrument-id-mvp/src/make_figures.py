@@ -495,7 +495,8 @@ if REF in abl and len(abl) > 1:
     ax.set_title("Внесок запропонованих складових моделі")
     handles, _ = ax.get_legend_handles_labels()
     handles = [Patch(color=C_OURS, label=f"розроблена модель: {runs_txt(len(ref_runs))} (точки — окремі запуски)"),
-               Patch(color=C_GREY, label="конфігурація без складової: 1 запуск")] + handles
+               Patch(color=C_GREY, label="конфігурація без складової: "
+                     + runs_txt(min(len(r) for c, (_, _, r) in abl.items() if c != REF)))] + handles
     ax.legend(handles=handles, loc="upper center", bbox_to_anchor=(0.5, -0.14), ncol=1, fontsize=9, frameon=False,
               title=f"навчання на 6705 фрагментах, 100 епох; поріг τ = {ua(THR, 2)}", title_fontsize=9)
     save(fig, "09_abliatsiia.png")

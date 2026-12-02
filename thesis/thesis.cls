@@ -1,13 +1,13 @@
-% ******************** Клас для написання пояснювальної записки ***********************
-% ******************** до атестаційної роботи ступеня бакалавра ***********************
-% Зміни Таврова Д. Ю. та Цибульника А. В. в шаблоні, створеному Яковлєвим С. В. (ММЗІ)
+% ****************** Клас для написання випускної кваліфікаційної *********************
+% ******************** роботи на здобуття ступеня бакалавра ***************************
+% Зміни Таврова Д. Ю., Цибульника А. В. та Шкарупила М. А. (ПМА) в шаблоні, створеному Яковлєвим С. В. (ММЗІ)
 % на основі шаблону, створеного Тавровим Д. Ю., Борисенком П. Б. та Дутчаком І. О. (ПМА)
 
 % ------------------------------------------------------------- %
 %  1. Ідентифікуємо клас
 % ------------------------------------------------------------- %
 
-\ProvidesClass{bachelor_thesis}[2025/05/01 v0.8 -- Пояснювальна записка до бакалаврської кваліфікаційної роботи]
+\ProvidesClass{master_thesis}[2025/07/11 v1.0 -- Магістерська дисертація]
 \NeedsTeXFormat{LaTeX2e} % потрібний формат
 
 % ------------------------------------------------------------- %
@@ -44,7 +44,7 @@
 \RequirePackage{mathtext}                               % потрібні символи в режимі математичних формул
 
 % пакети для форматування відступів та полів
-\RequirePackage[includehead, headsep=0pt, footskip=0pt, top=2cm, bottom=2cm, left=2cm, right=1cm]{geometry} 
+\RequirePackage[includehead, headsep=0pt, footskip=0pt, top=2cm, bottom=2cm, left=2.5cm, right=1cm]{geometry} 
 
 \RequirePackage{indentfirst}                            % відступ для першого рядка абзацу
 \RequirePackage{hanging}                                % відступ для всіх інших рядків абзацу
@@ -69,7 +69,7 @@
 \RequirePackage{multirow}                % пакет для об'єднання рядків таблиці
 %\RequirePackage{array}                  % пакет для вирівнювання всередині таблиці
 \RequirePackage{tabularx}                % пакет для просунутих таблиць
-\RequirePackage{tabularray}              % пакет для ще більщ просунутих таблиць
+\RequirePackage{tabularray}              % пакет для ще більш просунутих таблиць
 
 % стилі заголовків та змісту
 \RequirePackage[rm,small,raggedright]{titlesec}         % пакет для ручного керування стилем заголовків
@@ -129,6 +129,62 @@
 \setlength{\abovedisplayskip}{21pt}
 \setlength{\belowdisplayshortskip}{21pt}
 \setlength{\abovedisplayshortskip}{21pt}
+
+% деякі gender-specific фрази
+\newcommand{\student}{
+	\ifthenelse{\equal{\studentGender}{male}}
+	{студент}
+	{студентка}
+}
+
+\newcommand{\studentDat}{
+	\ifthenelse{\equal{\studentGender}{male}}
+	{студенту}
+	{студентці}
+}
+
+\newcommand{\studentInstr}{
+\ifthenelse{\equal{\studentGender}{male}}
+{студентом}
+{студенткою}
+}
+
+\newcommand{\Student}{
+	\ifthenelse{\equal{\studentGender}{male}}
+	{Студент}
+	{Студентка}
+}
+
+\newcommand{\studentWrote}{
+	\ifthenelse{\equal{\studentGender}{male}}
+	{Виконав:}
+	{Виконала:}
+}
+
+\newcommand{\studentIntegrityFollowed}{
+	\ifthenelse{\equal{\studentGender}{male}}
+	{дотримувався}
+	{дотримувалась}
+}
+
+\newcommand{\studentChecked}{
+	\ifthenelse{\equal{\studentGender}{male}}
+	{перевірив}
+	{перевірила}
+}
+
+% ОНП чи ОПП
+\newcommand{\whichProgram}{
+	\ifthenelse{\equal{\researchProgram}{true}}
+	{Освітньо-наукова програма}
+	{Освітньо-професійна програма}
+}
+
+\newcommand{\whichProgramInstr}{
+	\ifthenelse{\equal{\researchProgram}{true}}
+	{освітньо-науковою програмою}
+	{освітньо-професійною програмою}
+}
 
 % ------------------------------------------------------------- %
 %  4.2 Оформлення списків, таблиць, рисунків
@@ -255,13 +311,13 @@
 
 \newcommand{\intro}{\uchapter{Вступ}}                   % для створення вступу використаємо команду \intro
 \newcommand{\conclusions}{\uchapter{Висновки}}          % для створення висновків використаємо команду \conslusions
-\newcommand{\shortings}{\uchapter{Перелік скорочень, умовних позначень, термінів}}
+\newcommand{\shortings}{\uchapter{Перелік умовних позначень, символів, скорочень і термінів}}
                                                         % для створення переліку умовних позначень використаємо команду \shortings
 
 \newcommand{\chapconclude}{\section{Висновки до розділу}}
 
 % нові команди для анотацій (двома мовами)
-\newcommand{\abstractUkr}{\chapter*{АНОТАЦІЯ}\thispagestyle{empty}}
+\newcommand{\abstractUkr}{\chapter*{РЕФЕРАТ}\thispagestyle{empty}}
 \newcommand{\abstractEng}{\chapter*{ABSTRACT}\thispagestyle{empty}}
 
 % ------------------------------------------------------------- %
@@ -269,25 +325,25 @@
 % ------------------------------------------------------------- %
 
 % спочатку --- для розділу
-\titleformat{\chapter} 				             % указуємо, що модифікуємо саме розділ
-                {\centering\normalsize\MakeUppercase}        % указуємо формат назви ("усі великі")
-                {\hspace{1cm}\thechapter}             	     % указуємо формат власне номера: це буде просто число, без крапки
-                {0.5em}                            	     % відстань між номером і назвою
-                {}                        		     % текст, що передує назві
-        
+\titleformat{\chapter} 				                     % указуємо, що модифікуємо саме розділ
+				{\centering\normalsize\bfseries\MakeUppercase}        % указуємо формат назви ("усі великі")
+				{\hspace{1cm}\thechapter}             	 % указуємо формат власне номера: це буде просто число, без крапки
+				{0.5em}                            	     % відстань між номером і назвою
+				{}                        		         % текст, що передує назві
+
 % тепер --- для підрозділу
-\titleformat{\section}[block] 			             % указуємо, що модифікуємо саме підрозділ
-                {\normalsize}                                % указуємо формат назви
-                {\hspace{1.25cm}\thesection}  		     % указуємо формат власне номера: це буде просто число, без крапки
-                {0.5em}                               	     % відстань між номером і назвою
-                {}                             		     % текст, що передує назві
+\titleformat{\section}[block] 			                 % указуємо, що модифікуємо саме підрозділ
+				{\normalsize}                            % указуємо формат назви
+				{\hspace{1.25cm}\thesection}  		     % указуємо формат власне номера: це буде просто число, без крапки
+				{0.5em}                               	 % відстань між номером і назвою
+				{}                             		     % текст, що передує назві
 
 % тепер --- для підрозділу без нумерації
 \titleformat{name=\section,numberless}[block] 		     % указуємо, що модифікуємо саме підрозділ
-                {\normalsize}                                % указуємо формат назви
-                {\hspace{1.25cm}}  			     % указуємо формат власне номера: це буде просто число, без крапки
-                {0.0em}                               	     % відстань між номером і назвою
-                {}                             		     % текст, що передує назві
+				{\normalsize}                            % указуємо формат назви
+				{\hspace{1.25cm}}  			             % указуємо формат власне номера: це буде просто число, без крапки
+				{0.0em}                               	 % відстань між номером і назвою
+				{}                             		     % текст, що передує назві
 
 % тепер --- для підрозділу ще нижчого рівня
 \titleformat{\subsection}[block]                    % указуємо, що модифікуємо саме підрозділ нижнього рівня
@@ -300,7 +356,7 @@
 \titlespacing{\chapter} % указуємо, що модифікуємо саме розділ
                 {0pt}           % відступ зліва
                 {0pt}           % відступ зверху (немає)
-                {48pt}          % відступ знизу (2 рядки)
+                {42pt}          % відступ знизу (2 рядки)
 
 % тепер задамо відступи для заголовку підрозділу                        
 \titlespacing{\section} % указуємо, що модифікуємо саме підрозділ
@@ -337,8 +393,8 @@
 \newcounter{appendnum}
 \newcommand{\append}[1]{
 	\stepcounter{appendnum}
-	\titleformat{\chapter}{\centering\normalsize}{\hspace{1cm}\thechapter}{0.5em}{}
-	\chapter*{Додаток \Asbuk{appendnum}\\
+	\titleformat{\chapter}{\centering\normalsize\bfseries}{\hspace{1cm}\thechapter}{0.5em}{}
+	\chapter*{ДОДАТОК \Asbuk{appendnum}\\
 	#1}
 	\addcontentsline{toc}{chapter}{Додаток \Asbuk{appendnum}\ #1}
 	\renewcommand{\thefigure}{\Asbuk{appendnum}.\arabic{figure}}
@@ -361,11 +417,7 @@
 \renewcommand{\tableofcontents}{
         \clearpage
         \thispagestyle{plain}
-        \begin{center}
-            ЗМІСТ
-        \end{center}
-
-        \addvspace{42pt}
+        \chapter*{ЗМІСТ}
         \@starttoc{toc}
 }
 \makeatother
@@ -411,8 +463,8 @@
 
 \makeatletter
 \renewcommand{\thebibliography}[1]{%
-    \chapter*{\MakeUppercase{Перелік посилань}} % змінюємо заголовок
-	\addcontentsline{toc}{chapter}{Перелік посилань} % додаємо в зміст
+    \chapter*{\MakeUppercase{\textbf{Список використаних джерел}}} % змінюємо заголовок
+	\addcontentsline{toc}{chapter}{Список використаних джерел} % додаємо в зміст
 	\list{\arabic{enumiv}.}{% змінюємо формат номеру для переліку посилань (число + крапка)
 		% далі наведемо порядок із відступами
                 \setlength{\itemindent}{1.9cm} % відступ номера посилання на 1.25cm

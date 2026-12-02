@@ -2,41 +2,43 @@
 \setlength{\parindent}{0cm}
 
 \begin{center}
+\renewcommand{\baselinestretch}{1.2}\selectfont
+
 \textbf{\MakeUppercase{Національний технічний університет України}}
 
-\textbf{\MakeUppercase{\quotes{Київський політехнічний інститут\\ імені Ігоря Сікорського}}}
+\makebox[0pt][c]{\textbf{<<\MakeUppercase{Київський політехнічний інститут} імені \MakeUppercase{Ігоря Сікорського}>>}}
 
 \textbf{Факультет програмних систем та прикладної математики}
 
 \textbf{Кафедра прикладної математики}
 
+\vspace{21pt}
+
 \vfill % автоматично заповнюємо проміжок
 
-{\renewcommand{\arraystretch}{0.8}
 \begin{tabularx}{\textwidth}{@{}Xl@{}}
 	
-& \quotes{До захисту допущено} \\
-& Завідувач кафедри \\
-& \_\_\_\_\_\_\_\_\_\_\_\_\_~Данило ТАВРОВ \\
-& \quotes{\_\_\_\_}~\_\_\_\_\_\_\_\_\_\_\_\_\_~\the\year~р. \\
+	<<На правах рукопису>> & \MakeUppercase{До захисту допущено} \\
+	УДК \UDC                    & Завідувач кафедри \\
+	                            & \_\_\_\_\_\_\_\_\_\_\_\_\_~Данило ТАВРОВ \\
+	                            & <<\_\_\_\_>>~\_\_\_\_\_\_\_\_\_\_\_\_\_~\the\year~р. \\
 
-\end{tabularx}}
+\end{tabularx}
 
+\vspace{21pt}
 \vfill % автоматично заповнюємо проміжок
 
-\linespread{1.2}
-\setfontsize{20}
 \textbf{{Магістерська дисертація}}
-\setfontsize{14}
 
 \textbf{на здобуття ступеня магістра}
 
-\textbf{за освітньо-науковою програмою \quotes{Наука про дані та математичне \\моделювання}}
+\textbf{за \whichProgramInstr \\ <<Машинне навчання та математичне моделювання>>}
 
-\textbf{зі спеціальності \quotes{Прикладна математика}}
+\textbf{зі спеціальності F1 <<Прикладна математика>>}
 
-\textbf{на тему: \quotes{\reportTitle}}
-\linespread{1.5}
+\textbf{на тему: <<\reportTitle>>}
+
+\renewcommand{\baselinestretch}{1.5}\selectfont
 
 \end{center}
 
@@ -44,35 +46,23 @@
 
 {\renewcommand{\arraystretch}{0.7}
 \begin{tabularx}{\textwidth}{>{\setlength\hsize{1.5\hsize}}X >{\setlength\hsize{0.5\hsize}}X}
-Виконав:                                                 & \\
-студент групи \reportAuthorGroup               			 & \\
+\studentWrote                                                 & \\
+\student II курсу, групи \reportAuthorGroup      & \\
 \reportAuthor                                            & \rule{2.5cm}{0.25pt}   \\[6pt]
-Керівник:                                                & \\
+Науковий керівник:                                                & \\
 \supervisorRegalia                                       & \\
 \supervisorFio                                           & \rule{2.5cm}{0.25pt}   \\[6pt]
 %%% Якщо у вас є консультант у роботі - розкоментуйте наступні три рядки (а цей - не розкоментовуйте!)
 % Консультант:                                             & \\
 % \consultRegalia,                                         & \\
 % \consultFio                                              & \rule{2.5cm}{0.25pt}   \\[6pt]
-Консультант з нормоконтролю:                             & \\
+Консультант із нормоконтролю:                            & \\
 \consultdstuRegalia                                      & \\
 \consultdstuFio                                          & \rule{2.5cm}{0.25pt}   \\[6pt]
 Рецензент:                                               & \\
 \reviewerRegalia                                         & \\
 \reviewerFio                                             & \rule{2.5cm}{0.25pt} 
 \end{tabularx}}
-
-\vfill % автоматично заповнюємо проміжок
-
-\begin{flushright}
-	\renewcommand{\arraystretch}{0.8}
-	\begin{tabular}{l}
-		Засвідчую, що в цій магістерській дисертації\\
-		немає запозичень із праць інших авторів\\
-		без відповідних посилань.\\
-		Студент~\_\_\_\_\_\_\_\_\_\_\_\_\_
-	\end{tabular}
-\end{flushright}
 
 \vfill % автоматично заповнюємо проміжок
 

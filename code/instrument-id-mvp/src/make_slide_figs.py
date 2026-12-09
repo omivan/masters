@@ -109,7 +109,7 @@ def fig_filters(logmel, dur):
     ax.set_title("Форми фільтрів першого шару на мел-спектрограмі")
     shapes = [  # (t0 frames, bin0, width frames, height bins, colour, label)
         (20, 40, 3, 3, "#2ca02c", "квадратний 3×3: локальні деталі"),
-        (55, 10, 1, 49, "#d62728", "тембровий 49×1: форма спектра в одному кадрі"),
+        (55, 10, 1, 49, "#d62728", "тембральний 49×1: форма спектра в одному кадрі"),
         (80, 75, 31, 1, "#1f77b4", "часовий 1×31 (0,7 с): зміна в часі"),
     ]
     for t0, b0, w, h, c, lab in shapes:
@@ -164,7 +164,7 @@ def fig_mel_vs_log():
         ax.set_ylabel("Номер смуги"); ax.set_title(ttl)
     from matplotlib.lines import Line2D
     fig.legend([Line2D([], [], color="#4fc3f7", lw=2.2)],
-               ["тембровий фільтр висотою 49 смуг, поставлений на основний тон; підпис — скільки обертонів у ньому"],
+               ["тембральний фільтр висотою 49 смуг, поставлений на основний тон; підпис — скільки обертонів у ньому"],
                loc="lower center", bbox_to_anchor=(0.5, -0.06), fontsize=11, frameon=False)
     fig.savefig(OUT / "pmk_00c_mel_vs_log.png", dpi=200, bbox_inches="tight")
     plt.close(fig)

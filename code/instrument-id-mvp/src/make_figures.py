@@ -57,11 +57,11 @@ PUBLISHED = {  # numbers reported in the papers (single value, their own protoco
     "Понс та ін. [стаття]": (0.516, 0.589, 0.743),
 }
 REF = "Abl_AvgPool"
-ABLATION = [  # (config, label) — only the components proposed in this work are switched off
+ABLATION = [  # (config, label): one component switched off at a time, then both proposed ones
     ("Abl_AvgPool", "Розроблена модель"),
     ("AblA_NoMix", "без синтетичних сумішей"),
-    ("AblA_MelPons", "темброві фільтри на мел-осі\n(без логарифмічної осі)"),
-    ("AblA_NoOurs", "без обох складових\n(фільтри на мел-осі, без сумішей)"),
+    ("AblA_MelPons", "без логарифмічної осі\n(тембральні фільтри на мел-осі)"),
+    ("AblA_NoOurs", "без обох складових\n(сумішей і логарифмічної осі)"),
 ]
 
 plt.rcParams.update({
@@ -492,7 +492,7 @@ if REF in abl and len(abl) > 1:
     ax.set_xlim(min(means) - 0.03, max(max(np.max(p) for p in pts), r0 + 2 * noise) + 0.03)
     ax.xaxis.set_major_formatter(COMMA)
     ax.set_xlabel("Макроусереднена F1-міра на тестовій вибірці")
-    ax.set_title("Внесок запропонованих складових моделі")
+    ax.set_title("Внесок складових моделі")
     handles, _ = ax.get_legend_handles_labels()
     handles = [Patch(color=C_OURS, label=f"розроблена модель: {runs_txt(len(ref_runs))} (точки — окремі запуски)"),
                Patch(color=C_GREY, label="конфігурація без складової: "

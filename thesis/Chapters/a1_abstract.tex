@@ -5,7 +5,7 @@
 % Обсяг магістерської дисертації (БЕЗ додатків), кількість рисунків, таблиць, додатків і
 % бібліографічних найменувань за «Списком використаних джерел»
 
-Дисертацію виконано на \pageref{BibEnd} аркушах, вона містить 2 додатки та перелік посилань на використані джерела з 58 найменувань. У роботі наведено 23 рисунки та 15 таблиць.
+Дисертацію виконано на \pageref{BibEnd} аркушах, вона містить 2 додатки та перелік посилань на використані джерела з 58 найменувань. У роботі наведено 24 рисунки та 13 таблиць.
 
 Актуальність теми. Музичні колекції та архіви містять мільйони записів без
 опису інструментального складу, потрібного для каталогізації та пошуку, а
@@ -18,8 +18,8 @@
 планом науково-дослідних робіт кафедри прикладної математики Національного технічного університету України
 \quotes{Київський політехнічний інститут імені Ігоря Сікорського}.
 
-Мета і задачі дослідження. Метою роботи є підвищення точності
-розпізнавання музичних інструментів у багатоінструментних звукових записах.
+Мета і задачі дослідження. Метою роботи є розроблення моделі на основі згорткової нейронної мережі для
+розпізнавання музичних інструментів в аудіозаписах.
 
 Для досягнення вказаної мети було розв'язано такі задачі:
 \begin{itemize}
@@ -31,8 +31,8 @@
     використання тестових даних;
     \item розроблено програмне забезпечення для навчання й оцінювання
     моделей та вебзастосунок для розпізнавання інструментів у записах;
-    \item проведено експериментальну перевірку на наборі даних IRMAS і
-    порівняння з існуючими рішеннями в однакових умовах.
+    \item проведено валідацію моделі на наборі даних IRMAS і
+    порівняння з існуючими рішеннями.
 \end{itemize}
 
 Об'єкт дослідження. Процес автоматичного розпізнавання музичних
@@ -59,8 +59,7 @@
     \item запропоновано метод навчання на синтетичних сумішах, який
     відрізняється від методу змішування прикладів додаванням звуків у
     лінійній потужності та об'єднанням міток, що дало можливість наблизити
-    умови навчання до умов застосування; разом обидві складові статистично
-    значуще підвищують F1-міру на 0,022.
+    умови навчання до умов застосування.
 \end{itemize}
 
 Практичне значення одержаних результатів. Модель (656 тис. параметрів)
@@ -83,7 +82,7 @@
 
 \abstractEng
 
-The master's thesis comprises \pageref{BibEnd} pages and contains 2 appendices and a list of 58 references. The work contains 23 figures and 15 tables.
+The master's thesis comprises \pageref{BibEnd} pages and contains 2 appendices and a list of 58 references. The work contains 24 figures and 13 tables.
 
 Relevance. Music archives contain millions of recordings without a
 description of their instrumentation, and manual annotation is
@@ -96,8 +95,8 @@ to the research plan of the Department of Applied Mathematics of the
 National Technical University of Ukraine \quotes{Igor Sikorsky Kyiv
 Polytechnic Institute}.
 
-Purpose and objectives. The aim of the work is to improve the accuracy of
-musical instrument recognition in multi-instrument audio recordings.
+Purpose and objectives. The aim of the work is to develop a convolutional neural network model
+for musical instrument recognition in audio recordings.
 
 To achieve this goal, the following tasks were solved:
 \begin{itemize}
@@ -109,8 +108,8 @@ To achieve this goal, the following tasks were solved:
     decision threshold without test data;
     \item software for training and evaluating models and a web application
     for recognising instruments in recordings were developed;
-    \item the model was evaluated on the IRMAS dataset and compared with
-    existing solutions under identical conditions.
+    \item the model was validated on the IRMAS dataset and compared with
+    existing solutions.
 \end{itemize}
 
 Object of research. The process of automatic recognition of musical
@@ -134,8 +133,7 @@ Scientific novelty of the obtained results consists of the following:
     parameters;
     \item a method of training on synthetic mixtures is proposed: unlike
     mixup, sounds are added in linear power and labels are combined by
-    union, which brings training conditions closer to the conditions of use;
-    together the two components significantly improve the F1-score by 0.022.
+    union, which brings training conditions closer to the conditions of use.
 \end{itemize}
 
 Practical value of the obtained results. The model (656 thousand

@@ -3,25 +3,60 @@
 \label{appendix:A}
 
 У додатку наведено ключові фрагменти програмної реалізації моделі
-(розділ~\ref{chap:math}): обчислення мел-спектрограми, перший шар моделі
-з тембральними фільтрами на логарифмічній частотній осі та формування
-синтетичних сумішей. Допоміжний код, що не використовується в остаточній
-моделі, опущено; коментарі в коді наведено англійською мовою. Файл
-features.py містить обчислення мел-спектрограми, файл first\_layer.py
-містить перший шар моделі, файл mixing.py містить формування синтетичних
-сумішей.
+(розділ~\ref{chap:math}) та процедур її навчання й застосування
+(розділ~\ref{chap:validation}). Допоміжний код (розбір аргументів
+командного рядка, ведення журналів, побудова графіків), а також код
+варіантів, що не увійшли до остаточної моделі, опущено; коментарі в коді
+наведено англійською мовою.
 
+Файл features.py містить обчислення логарифмічної мел-спектрограми
+фрагмента. Файл first\_layer.py містить перший шар моделі з тембральними
+фільтрами на логарифмічній частотній осі, а файл model.py містить повну
+архітектуру моделі з обчисленням часових похідних. Файл mixing.py містить
+формування синтетичних багатоінструментних сумішей, а файл training.py
+містить цикл навчання моделі. Файл threshold.py містить побудову
+синтетичної валідаційної вибірки та вибір порогу рішення, а файл
+inference.py містить розпізнавання інструментів у записі довільної
+тривалості ковзним вікном з агрегуванням результатів.
+
+\needspace{8\baselineskip}
 \lstinputlisting[%
     style       = {dstustyle},
     caption     = {features.py}
 ]{Code/features.py}
 
+\needspace{8\baselineskip}
 \lstinputlisting[%
     style       = {dstustyle},
     caption     = {first\_layer.py}
 ]{Code/first_layer.py}
 
+\needspace{8\baselineskip}
+\lstinputlisting[%
+    style       = {dstustyle},
+    caption     = {model.py}
+]{Code/model.py}
+
+\needspace{8\baselineskip}
 \lstinputlisting[%
     style       = {dstustyle},
     caption     = {mixing.py}
 ]{Code/mixing.py}
+
+\needspace{8\baselineskip}
+\lstinputlisting[%
+    style       = {dstustyle},
+    caption     = {training.py}
+]{Code/training.py}
+
+\needspace{8\baselineskip}
+\lstinputlisting[%
+    style       = {dstustyle},
+    caption     = {threshold.py}
+]{Code/threshold.py}
+
+\needspace{8\baselineskip}
+\lstinputlisting[%
+    style       = {dstustyle},
+    caption     = {inference.py}
+]{Code/inference.py}

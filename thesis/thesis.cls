@@ -555,7 +555,7 @@
     showstringspaces = false,
     upquote          = true,
     morecomment      = [s]{"""}{"""},
-    commentstyle     = \color{commentcolour}\slshape,
+    commentstyle     = \color{commentcolour},
     rulecolor        = \color{black!40},
     backgroundcolor  = {},
     breakindent      = .5\textwidth,

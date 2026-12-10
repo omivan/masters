@@ -8,6 +8,8 @@
 \usepackage{makecell}
 \usepackage{multirow}
 
+
+
 % \usepackage{float}
 
 % \usepackage{hyperref}
@@ -15,7 +17,10 @@
 \usepackage{pdfpages}
 
 \usepackage{caption}
+% підпис таблиці без абзацного відступу (у класі шаблону перед «Таблиця» стоїть відступ 1,25 см)
+\DeclareCaptionLabelFormat{tablecap}{Таблиця #2}
 
 \usepackage{lastpage}
 \usetikzlibrary{positioning, decorations.pathreplacing} % відносне розміщення вузлів (right=of ...) у схемах
 \usepackage{xurl} % перенесення довгих URL-адрес у переліку посилань
+\usepackage{needspace}
